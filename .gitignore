@@ -6,6 +6,17 @@ __pycache__/
 # C extensions
 *.so
 
+# Ignore all Django migrations
+**/migrations
+
+# Ignore all Django migration files
+**/migrations/*.py
+# Except the __init__.py files, which must be tracked
+!**/migrations/__init__.py
+
+# Ignore compiled python files inside migrations
+**/migrations/__pycache__/
+
 # Distribution / packaging
 .Python
 build/
