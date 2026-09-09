@@ -1,66 +1,91 @@
 {% extends 'base.html' %}
 
 {% block content %}
+
 <div class="form-card">
-    <h2 class="form-title">{% if book %}EDIT BOOK{% else %}ADD BOOKS{% endif %}</h2>
+
+    <h2 class="form-title">
+        {% if book %}
+            EDIT BOOK
+        {% else %}
+            ADD BOOK
+        {% endif %}
+    </h2>
 
     <form method="POST">
+
         {% csrf_token %}
 
         <div class="form-group">
-            <label for="title">Title:</label>
-            <input type="text" id="title" name="title" value="{{ book.title|default:'' }}" required>
+            <label for="{{ form.title.id_for_label }}">Title:</label>
+            {{ form.title }}
         </div>
 
         <div class="form-group">
-            <label for="author">Author:</label>
-            <input type="text" id="author" name="author" value="{{ book.author|default:'' }}" required>
+            <label for="{{ form.author.id_for_label }}">Author:</label>
+            {{ form.author }}
         </div>
 
         <div class="form-group">
-            <label for="isbn">ISBN:</label>
-            <input type="text" id="isbn" name="isbn" value="{{ book.isbn|default:'' }}" required>
+            <label for="{{ form.isbn.id_for_label }}">ISBN:</label>
+            {{ form.isbn }}
         </div>
 
         <div class="form-group">
-            <label for="price">Price:</label>
-            <input type="number" step="0.01" id="price" name="price" value="{{ book.price|default:'' }}" required>
+            <label for="{{ form.price.id_for_label }}">Price:</label>
+            {{ form.price }}
         </div>
 
-        <!-- Side-by-side row for Published Date and Category -->
+        <!-- Published Date and Category in same row -->
         <div class="form-row">
+
             <div class="form-group">
-                <label for="published_date">Published Date:</label>
-                <input type="date" id="published_date" name="published_date" value="{{ book.published_date|date:'Y-m-d'|default:'' }}" required>
+                <label for="{{ form.published_date.id_for_label }}">
+                    Published Date:
+                </label>
+
+                {{ form.published_date }}
             </div>
 
             <div class="form-group">
-                <label for="category">Category:</label>
-                <select id="category" name="category" required>
-                    <option value="">Select Category</option>
-                    {% for code, name in categories %}
-                        <option value="{{ code }}" {% if book.category == code %}selected{% endif %}>
-                            {{ name }}
-                        </option>
-                    {% endfor %}
-                </select>
+                <label for="{{ form.category.id_for_label }}">
+                    Category:
+                </label>
+
+                {{ form.category }}
             </div>
+
         </div>
 
         <div class="form-group">
-            <label for="description">Description:</label>
-            <textarea id="description" name="description" rows="4">{{ book.description|default:'' }}</textarea>
+            <label for="{{ form.description.id_for_label }}">
+                Description:
+            </label>
+
+            {{ form.description }}
         </div>
 
         <div class="form-group form-checkbox">
-            <label for="is_available">Available:</label>
-            <input type="checkbox" id="is_available" name="is_available" {% if book.is_available or not book %}checked{% endif %}>
+            <label for="{{ form.is_available.id_for_label }}">
+                Available:
+            </label>
+                {{ form.is_available }}
         </div>
 
         <div class="form-actions">
-            <button type="submit" class="btn">Save Book</button>
-            <a href="{% url 'book_list' %}" class="btn-cancel">Cancel</a>
+
+            <button type="submit" class="btn">
+                Save Book
+            </button>
+
+            <a href="{% url 'book_list' %}" class="btn-cancel">
+                Cancel
+            </a>
+
         </div>
+
     </form>
+
 </div>
+
 {% endblock %}

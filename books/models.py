@@ -2,15 +2,22 @@ from django.db import models
 from django.contrib.auth.models import User
 
 # Create your models here.
+CATEGORY_CHOICES = [
+    ('Programming', 'Programming'),
+    ('Fiction', 'Fiction'),
+    ('Science', 'Science'),
+    ('History', 'History'),
+    ('Business', 'Business'),
+]
 
 class Book(models.Model):
     CATEGORY_CHOICES = [
-        ('Programming', 'Programming'),
-        ('Fiction', 'Fiction'),
-        ('Science', 'Science'),
-        ('History', 'History'),
-        ('Business', 'Business'),
-    ]
+    ('Programming', 'Programming'),
+    ('Fiction', 'Fiction'),
+    ('Science', 'Science'),
+    ('History', 'History'),
+    ('Business', 'Business'),
+]
 
     title = models.CharField(max_length=200) 
     author = models.CharField(max_length=100) 

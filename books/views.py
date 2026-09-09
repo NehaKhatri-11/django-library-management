@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from .models import Book
+from .forms import BookForm
 
 
 # READ: Book List & Dashboard
@@ -21,7 +22,7 @@ def book_list(request):
     if available_only == 'true':
         queryset = queryset.filter(is_available=True)
 
-    # Dashboard Statistics 
+    # Dashboard Statistics
     stats = {
         'total': Book.objects.count(),
         'available': Book.objects.filter(is_available=True).count(),
@@ -34,13 +35,19 @@ def book_list(request):
         'stats': stats,
         'search_query': search_query,
     }
+
     return render(request, 'books/book_list.html', context)
 
 
 # READ: Detail View
 def book_detail(request, id):
     book = get_object_or_404(Book, id=id)
-    return render(request, 'books/book_detail.html', {'book': book})
+
+    return render(
+        request,
+        'books/book_detail.html',
+        {'book': book}
+    )
 
 
 # CREATE: Add Book
@@ -49,24 +56,34 @@ def book_create(request):
         return redirect('admin:login')
 
     if request.method == 'POST':
-        Book.objects.create(
-            title=request.POST.get('title'),
-            author=request.POST.get('author'),
-            isbn=request.POST.get('isbn'),
-            price=request.POST.get('price'),
-            published_date=request.POST.get('published_date'),
-            category=request.POST.get('category'),
-            is_available=request.POST.get('is_available') == 'on',
-            description=request.POST.get('description'),
-            created_by=request.user
-        )
-        messages.success(request, "Book added successfully!")
-        return redirect('book_list')
+        form = BookForm(request.POST)
+
+        if form.is_valid():
+            data = form.cleaned_data
+
+            Book.objects.create(
+                title=data.get('title'),
+                author=data.get('author'),
+                isbn=data.get('isbn'),
+                price=data.get('price'),
+                published_date=data.get('published_date'),
+                category=data.get('category'),
+                is_available=data.get('is_available'),
+                description=data.get('description'),
+                created_by=request.user
+            )
+
+            messages.success(request, "Book added successfully!")
+            return redirect('book_list')
+
+    else:
+        form = BookForm()
 
     context = {
-        'categories': Book.CATEGORY_CHOICES,
-        'title': 'Add Book'
+        'form': form,
+        'title': 'Add Book',
     }
+
     return render(request, 'books/book_form.html', context)
 
 
@@ -78,25 +95,43 @@ def book_update(request, id):
     book = get_object_or_404(Book, id=id)
 
     if request.method == 'POST':
-        book.title = request.POST.get('title')
-        book.author = request.POST.get('author')
-        book.isbn = request.POST.get('isbn')
-        book.price = request.POST.get('price')
-        book.published_date = request.POST.get('published_date')
-        book.category = request.POST.get('category')
-        book.is_available = request.POST.get('is_available') == 'on'
-        book.description = request.POST.get('description')
-        book.save()
+        form = BookForm(request.POST)
 
-        messages.success(request, "Book updated successfully!")
-        return redirect('book_list')
+        if form.is_valid():
+            data = form.cleaned_data
+
+            book.title = data.get('title')
+            book.author = data.get('author')
+            book.isbn = data.get('isbn')
+            book.price = data.get('price')
+            book.published_date = data.get('published_date')
+            book.category = data.get('category')
+            book.is_available = data.get('is_available')
+            book.description = data.get('description')
+
+            book.save()
+
+            messages.success(request, "Book updated successfully!")
+            return redirect('book_list')
+
+    else:
+        form = BookForm(initial={
+            'title': book.title,
+            'author': book.author,
+            'isbn': book.isbn,
+            'price': book.price,
+            'published_date': book.published_date,
+            'category': book.category,
+            'is_available': book.is_available,
+            'description': book.description
+        })
 
     context = {
+        'form': form,
         'book': book,
-        'categories': Book.CATEGORY_CHOICES,
-        'title': 'Edit Book'
     }
-    return render(request, 'books/book_form.html', context)
+
+    return render(request, 'books/book_update.html', context)
 
 
 # DELETE: Delete Book
@@ -108,7 +143,11 @@ def book_delete(request, id):
 
     if request.method == 'POST':
         book.delete()
+
         messages.success(request, "Book deleted successfully!")
         return redirect('book_list')
 
-    return render(request, 'books/book_confirm_delete.html', {'book': book})
+    return render(
+        request,
+        'books/book_confirm_delete.html',{'book': book}
+    )
