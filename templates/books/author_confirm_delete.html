@@ -1,0 +1,79 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<style>
+
+    .delete-card {
+        width: 90%;
+        max-width: 600px;
+        margin: 60px auto;
+        background: white;
+        padding: 35px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .delete-card h2 {
+        color: #dc2626;
+        margin-top: 0;
+    }
+
+    .author-info {
+        background: #f4f6f9;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 20px 0;
+    }
+
+    .delete-button {
+        background: #dc2626;
+        color: white;
+        border: none;
+        padding: 11px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .cancel-button {
+        display: inline-block;
+        background: #6b7280;
+        color: white;
+        text-decoration: none;
+        padding: 11px 20px;
+        border-radius: 5px;
+        margin-left: 8px;
+    }
+
+</style>
+
+<div class="delete-card">
+    <h2>Delete Author</h2>
+    <p>
+        Are you sure you want to delete this author?
+    </p>
+    <div class="author-info">
+        <h3>
+            {{ author.name }}
+        </h3>
+        <p>
+            <strong>Email:</strong>
+            {{ author.email }}
+        </p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="delete-button">
+            Yes, Delete
+        </button>
+
+        <a
+            href="{% url 'author_list' %}"
+            class="cancel-button"
+        >
+            Cancel
+        </a>
+    </form>
+</div>
+{% endblock %}

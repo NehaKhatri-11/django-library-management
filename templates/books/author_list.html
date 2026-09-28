@@ -1,0 +1,310 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<style>
+
+    /* MAIN CONTAINER*/
+
+    .author-container {
+        width: 90%;
+        max-width: 1100px;
+        margin: 40px auto;
+    }
+
+
+    /*PAGE HEADER*/
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        margin-bottom: 25px;
+    }
+
+
+    .page-header h2 {
+        margin: 0;
+
+        color: #166534;
+
+        font-size: 30px;
+    }
+
+
+    /* ADD AUTHOR BUTTON*/
+
+    .add-button {
+        display: inline-block;
+
+        background: #166534;
+
+        color: white;
+
+        text-decoration: none;
+
+        padding: 11px 18px;
+
+        border-radius: 5px;
+
+        font-weight: bold;
+    }
+
+
+    .add-button:hover {
+        background: #14532d;
+    }
+
+
+    /*TABLE CARD */
+
+    .table-card {
+        background: white;
+
+        padding: 25px;
+
+        border-radius: 10px;
+
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+        overflow-x: auto;
+    }
+
+   
+    /* TABLE */
+
+    table {
+        width: 100%;
+
+        border-collapse: collapse;
+    }
+
+
+    th {
+        background: #166534;
+
+        color: white;
+
+        padding: 14px;
+
+        text-align: left;
+
+        font-size: 15px;
+    }
+
+
+    td {
+        padding: 14px;
+
+        border-bottom: 1px solid #e5e7eb;
+
+        vertical-align: middle;
+    }
+
+
+    tr:hover {
+        background: #f9fafb;
+    }
+
+
+    /*ACTION BUTTONS*/
+
+    .action-buttons {
+        display: flex;
+
+        gap: 8px;
+
+        align-items: center;
+    }
+
+
+    .icon-button {
+        width: 36px;
+
+        height: 36px;
+
+        display: inline-flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        color: white;
+
+        text-decoration: none;
+
+        border-radius: 5px;
+
+        font-size: 17px;
+    }
+
+
+    /* Pencil */
+
+    /* .edit-button {
+        background: #2563eb;
+    } */
+
+
+    .edit-button:hover {
+        background: #1d4ed8;
+    }
+
+
+    /* Trash */
+
+    /* .delete-button {
+        background: #dc2626;
+    } */
+
+
+    .delete-button:hover {
+        background: #b91c1c;
+    }
+
+
+       /* EMPTY MESSAGE */
+  
+
+    .empty-message {
+        text-align: center;
+
+        padding: 30px;
+
+        color: #666;
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 700px) {
+
+        .author-container {
+            width: 95%;
+        }
+
+
+        .page-header {
+            flex-direction: column;
+
+            align-items: flex-start;
+
+            gap: 15px;
+        }
+
+
+        th,
+        td {
+            padding: 10px;
+
+            font-size: 14px;
+        }
+    }
+
+</style>
+<div class="author-container">
+
+         <!-- PAGE HEADER -->
+    <div class="page-header">
+
+        <h2>
+            Authors
+        </h2>
+        <a
+            href="{% url 'author_add' %}"
+            class="add-button"
+        >
+            + Add Author
+        </a>
+    </div>
+         <!-- AUTHOR TABLE -->
+    <div class="table-card">
+        {% if authors %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>
+                            Name
+                        </th>
+                        <th>
+                            Email
+                        </th>
+                        <th>
+                            Bio
+                        </th>
+                        <th>
+                            Actions
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for author in authors %}
+                        <tr>
+                            <!-- Author Name -->
+                            <td>
+                                <strong>
+                                    {{ author.name }}
+                                </strong>
+                            </td>
+                            <!-- Email -->
+                            <td>
+                                {{ author.email }}
+                            </td>
+                            <!-- Bio -->
+                            <td>
+                                {% if author.bio %}
+                                    {{ author.bio }}
+                                {% else %}
+                                    <span style="color: #888;">
+                                        No biography
+                                    </span>
+
+                                {% endif %}
+                            </td>
+                            <!-- Actions -->
+                            <td>
+                                <div class="action-buttons">
+                                    <!-- Edit -->
+                                    <a
+                                        href="{% url 'author_edit' id=author.id %}"
+                                        class="icon-button edit-button"
+                                        title="Edit Author"
+                                    >
+                                        ✏️
+                                    </a>
+                                    <!-- Delete -->
+                                    <a
+                                        href="{% url 'author_delete' id=author.id %}"
+                                        class="icon-button delete-button"
+                                        title="Delete Author"
+                                    >
+                                        🗑️
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        {% else %}
+            <!-- No Authors -->
+            <div class="empty-message">
+                <p>
+                    No authors available.
+                </p>
+                <a
+                    href="{% url 'author_add' %}"
+                    class="add-button"
+                >
+                    + Add Author
+                </a>
+            </div>
+
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

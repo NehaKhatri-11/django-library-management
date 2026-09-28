@@ -1,0 +1,241 @@
+{% extends 'books/base.html' %}
+
+{% block title %}
+    Add Penalty
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .penalty-page {
+        max-width: 700px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+
+    .penalty-card {
+        background: white;
+        padding: 35px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+
+    .penalty-card h1 {
+        color: #166534;
+        margin-top: 0;
+        margin-bottom: 25px;
+    }
+
+
+    .info {
+        margin-bottom: 20px;
+    }
+
+
+    .info p {
+        margin: 10px 0;
+        color: #555;
+    }
+
+
+    .info strong {
+        color: #333;
+    }
+
+
+    .overdue {
+        color: #dc2626;
+        font-weight: bold;
+    }
+
+
+    .form-group {
+        margin-top: 25px;
+    }
+
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: #333;
+    }
+
+
+    .form-group input {
+        width: 100%;
+        padding: 11px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 15px;
+    }
+
+
+    .error {
+        color: #dc2626;
+        font-size: 14px;
+        margin-top: 5px;
+    }
+
+
+    .buttons {
+        margin-top: 30px;
+    }
+
+
+    .button {
+        display: inline-block;
+        padding: 11px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+
+    .submit-button {
+        background: #166534;
+        color: white;
+    }
+
+
+    .submit-button:hover {
+        background: #14532d;
+    }
+
+
+    .back-button {
+        background: #6b7280;
+        color: white;
+        margin-left: 8px;
+    }
+
+
+    .back-button:hover {
+        background: #4b5563;
+    }
+
+</style>
+
+
+<div class="penalty-page">
+
+
+    <div class="penalty-card">
+
+
+        <h1>
+            Add Penalty
+        </h1>
+
+
+        <!-- Borrowing Information -->
+
+        <div class="info">
+
+
+            <p>
+                <strong>Student:</strong>
+
+                {{ record.student.username }}
+            </p>
+
+
+            <p>
+                <strong>Book:</strong>
+
+                {{ record.book.title }}
+            </p>
+
+
+            <p>
+                <strong>Category:</strong>
+
+                {{ record.book.category.name }}
+            </p>
+
+
+            <p>
+                <strong>Due Date:</strong>
+
+                {{ record.due_date|date:"d M Y" }}
+            </p>
+
+
+            <p>
+                <strong>Overdue Days:</strong>
+
+                <span class="overdue">
+                    {{ overdue_days }} day{{ overdue_days|pluralize }}
+                </span>
+
+            </p>
+
+
+        </div>
+
+
+        <!-- Penalty Form -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <div class="form-group">
+
+                {{ form.amount_per_day.label_tag }}
+
+                {{ form.amount_per_day }}
+
+
+                {% if form.amount_per_day.errors %}
+
+                    {% for error in form.amount_per_day.errors %}
+
+                        <div class="error">
+                            {{ error }}
+                        </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="buttons">
+
+
+                <button
+                    type="submit"
+                    class="button submit-button"
+                >
+                    Add Penalty
+                </button>
+
+
+                <a
+                    href="{% url 'overdue_books' %}"
+                    class="button back-button"
+                >
+                    Cancel
+                </a>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .signup-container {
+            width: 700px;
+            max-width: 90%;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .full-width {
+            margin-bottom: 18px;
+        }
+
+        .button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .login-link a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="signup-container">
+
+    <h2>Create Account</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <!-- First Name & Last Name -->
+        <div class="form-row">
+
+            <div class="form-group">
+                <label>First Name</label>
+
+                <input
+                    type="text"
+                    name="first_name"
+                    value="{{ form.first_name.value|default:'' }}"
+                    required
+                >
+
+                {% for error in form.first_name.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+
+            <div class="form-group">
+                <label>Last Name</label>
+
+                <input
+                    type="text"
+                    name="last_name"
+                    value="{{ form.last_name.value|default:'' }}"
+                    required
+                >
+
+                {% for error in form.last_name.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+
+        <!-- Username & Email -->
+        <div class="form-row">
+
+            <div class="form-group">
+                <label>Username</label>
+
+                <input
+                    type="text"
+                    name="username"
+                    value="{{ form.username.value|default:'' }}"
+                    required
+                >
+
+                {% for error in form.username.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+
+            <div class="form-group">
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    value="{{ form.email.value|default:'' }}"
+                    required
+                >
+
+                {% for error in form.email.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+
+        <!-- Password & Confirm Password -->
+        <div class="form-row">
+
+            <div class="form-group">
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    required
+                >
+
+                {% for error in form.password.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+
+                <input
+                    type="password"
+                    name="confirm_password"
+                    required
+                >
+
+                {% for error in form.confirm_password.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+
+        <!-- Password mismatch error -->
+        {% for error in form.non_field_errors %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endfor %}
+
+
+        <!-- Role & Phone -->
+        <div class="form-row">
+
+            <div class="form-group">
+                <label>Role</label>
+
+                <select name="role" required>
+
+                    <option value="">Select Role</option>
+
+                    <option value="student"
+                        {% if form.role.value == "student" %}selected{% endif %}>
+                        Student
+                    </option>
+
+                    <option value="librarian"
+                        {% if form.role.value == "librarian" %}selected{% endif %}>
+                        Librarian
+                    </option>
+
+                </select>
+
+                {% for error in form.role.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+
+            <div class="form-group">
+                <label>Phone</label>
+
+                <input
+                    type="text"
+                    name="phone"
+                    value="{{ form.phone.value|default:'' }}"
+                    required
+                >
+
+                {% for error in form.phone.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+
+        <!-- Date of Birth -->
+        <div class="full-width">
+
+            <div class="form-group">
+
+                <label>Date of Birth</label>
+
+                <input
+                    type="date"
+                    name="date_of_birth"
+                    value="{{ form.date_of_birth.value|default:'' }}"
+                    required
+                >
+
+                {% for error in form.date_of_birth.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Address -->
+        <div class="full-width">
+
+            <div class="form-group">
+
+                <label>Address</label>
+
+                <textarea
+                    name="address"
+                    required
+                >{{ form.address.value|default:'' }}</textarea>
+
+                {% for error in form.address.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Django messages -->
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="error">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <button type="submit" class="button">
+            Sign Up
+        </button>
+
+    </form>
+
+
+    <div class="login-link">
+
+        Already have an account?
+
+        <a href="{% url 'login' %}">
+            Login
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

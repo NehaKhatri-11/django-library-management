@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Confirm Return</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background: #f4f6f9;
+
+            color: #333;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            background: #166534;
+
+            color: white;
+
+            padding: 18px 40px;
+
+            font-size: 24px;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 600px;
+
+            margin: 80px auto;
+        }
+
+
+        /* =========================
+           CONFIRM CARD
+        ========================= */
+
+        .confirm-card {
+
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+
+        .confirm-card h1 {
+
+            color: #166534;
+
+            margin-top: 0;
+
+            margin-bottom: 20px;
+        }
+
+
+        .confirm-card p {
+
+            color: #555;
+
+            font-size: 17px;
+
+            line-height: 1.6;
+        }
+
+
+        .book-name {
+
+            color: #166534;
+
+            font-weight: bold;
+
+            font-size: 20px;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .buttons {
+
+            margin-top: 30px;
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 15px;
+        }
+
+
+        .button {
+
+            padding: 12px 22px;
+
+            border-radius: 5px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            border: none;
+
+            cursor: pointer;
+
+            font-size: 15px;
+        }
+
+
+        .yes-button {
+
+            background: #166534;
+
+            color: white;
+        }
+
+
+        .yes-button:hover {
+
+            background: #14532d;
+        }
+
+
+        .cancel-button {
+
+            background: #e5e7eb;
+
+            color: #333;
+        }
+
+
+        .cancel-button:hover {
+
+            background: #d1d5db;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        Library Management System
+
+    </div>
+
+    <!-- CONFIRMATION -->
+
+    <div class="container">
+
+        <div class="confirm-card">
+
+            <h1>
+                Confirm Return
+            </h1>
+
+            <p>
+                Are you sure you want to return this book?
+            </p>
+
+            <p class="book-name">
+                {{ record.book.title }}
+            </p>
+
+            <p>
+                Borrowed by:
+                <strong>
+                    {{ record.student.username }}
+                </strong>
+            </p>
+
+            <!-- BUTTONS -->
+
+            <div class="buttons">
+
+                <!-- YES -->
+
+                <form
+                    method="POST"
+                    action="{% url 'return_book' id=record.id %}"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="button yes-button"
+                    >
+                        Yes, Return Book
+                    </button>
+
+                </form>
+
+                <!-- CANCEL -->
+
+                <a
+                    href="{% url 'overdue_books' %}"
+                    class="button cancel-button"
+                >
+                    Cancel
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

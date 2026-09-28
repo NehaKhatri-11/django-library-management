@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+            Library Management System
+        {% endblock %}
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            background: #166534;
+            color: white;
+
+            padding: 16px 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+
+        /* Left side of navbar */
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+
+        /* Logo */
+
+        .logo {
+            color: white;
+            text-decoration: none;
+
+            font-size: 22px;
+            font-weight: bold;
+
+            white-space: nowrap;
+        }
+
+
+        .logo:hover {
+            color: white;
+        }
+
+
+        /* Navigation links */
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+
+            padding: 9px 14px;
+            margin-left: 20px;
+            border-radius: 5px;
+
+            font-size: 15px;
+        }
+
+
+        .nav-links a:hover {
+            background: #14532d;
+        }
+
+
+        /* Add Book button */
+
+        .add-book {
+            background: white !important;
+            color: #166534 !important;
+            font-weight: bold;
+        }
+
+
+        .add-book:hover {
+            background: #f0fdf4 !important;
+        }
+
+
+        /* Logout */
+
+        .logout {
+            background: #fcfafa;
+            color: #14532d;
+            text-decoration: none;
+
+            padding: 9px 15px;
+
+            border-radius: 5px;
+        }
+
+
+        .logout:hover {
+            font-weight: bolder;
+            background: white;
+        }
+
+
+        /* =========================
+           MESSAGES
+        ========================= */
+
+        .messages {
+            width: 90%;
+            max-width: 1100px;
+
+            margin: 20px auto;
+        }
+
+
+        .message {
+            background: white;
+
+            padding: 12px 18px;
+
+            border-radius: 5px;
+
+            margin-bottom: 10px;
+
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            .navbar {
+                padding: 15px 20px;
+
+                flex-direction: column;
+
+                gap: 12px;
+
+                align-items: center;
+            }
+
+
+            .navbar-left {
+                flex-direction: column;
+
+                gap: 10px;
+            }
+
+
+            .nav-links {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .logo {
+                font-size: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <div class="navbar">
+
+
+        <!-- Logo + Navigation -->
+
+        <div class="navbar-left">
+
+
+            <!-- Logo -->
+
+            <a
+                href="{% url 'book_list' %}"
+                class="logo"
+            >
+                📚 Library Management System
+            </a>
+
+
+            <!-- Navigation Links -->
+
+            <div class="nav-links">
+
+
+                <!-- Dashboard -->
+
+                {% if request.user.is_authenticated %}
+
+                    {% if request.user.userprofile.role == 'librarian' %}
+
+                        <a href="{% url 'librarian_dashboard' %}">
+                            Dashboard
+                        </a>
+
+                    {% elif request.user.userprofile.role == 'student' %}
+
+                        <a href="{% url 'student_dashboard' %}">
+                            Dashboard
+                        </a>
+
+                    {% endif %}
+
+                {% endif %}
+
+
+                <!-- Books -->
+
+                <a href="{% url 'book_list' %}">
+                    Books
+                </a>
+
+
+                <!-- Categories and Authors -->
+
+                {% if request.user.is_authenticated and request.user.userprofile.role == 'librarian' %}
+
+                    <a href="{% url 'category_list' %}">
+                        Categories
+                    </a>
+
+                    <a href="{% url 'author_list' %}">
+                        Authors
+                    </a>
+
+                {% endif %}
+
+
+                <!-- Change Password -->
+
+                {% if request.user.is_authenticated %}
+
+                    <a href="{% url 'password_change' %}">
+                        Change Password
+                    </a>
+
+                {% endif %}
+
+
+                <!-- Add Book -->
+
+                <!--
+                <a
+                    href="{% url 'book_add' %}"
+                    class="add-book"
+                >
+                    + Add Book
+                </a>
+                -->
+
+
+            </div>
+
+        </div>
+
+
+        <!-- Logout -->
+
+        {% if user.is_authenticated %}
+
+            <a
+                href="{% url 'logout' %}"
+                class="logout"
+            >
+                Logout
+            </a>
+
+        {% endif %}
+
+
+    </div>
+
+
+    <!-- =========================
+         MESSAGES
+    ========================= -->
+
+    {% if messages %}
+
+        <div class="messages">
+
+            {% for message in messages %}
+
+                <div class="message">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =========================
+         PAGE CONTENT
+    ========================= -->
+
+    {% block content %}
+
+    {% endblock %}
+
+
+</body>
+
+</html>

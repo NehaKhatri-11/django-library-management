@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {{ book.title }}
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background: #f4f6f9;
+
+            color: #333;
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1000px;
+
+            margin: 50px auto;
+        }
+
+
+        /* =========================
+           BOOK CARD
+        ========================= */
+
+        .book-card {
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 10px;
+
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+
+        /* =========================
+           BOOK TITLE
+        ========================= */
+
+        .book-card h1 {
+
+            margin-top: 0;
+
+            margin-bottom: 25px;
+
+            color: #166534;
+
+            font-size: 32px;
+        }
+
+
+        /* =========================
+           BOOK INFORMATION
+        ========================= */
+
+        .book-info p {
+
+            margin: 12px 0;
+
+            font-size: 16px;
+
+            color: #555;
+        }
+
+
+        .book-info strong {
+
+            color: #166534;
+        }
+
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .status-available {
+
+            color: #166534;
+
+            font-weight: bold;
+        }
+
+
+        .status-borrowed {
+
+            color: #dc2626;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           DESCRIPTION
+        ========================= */
+
+        .description {
+
+            background: #f0fdf4;
+
+            padding: 20px;
+
+            border-radius: 8px;
+
+            margin-top: 25px;
+        }
+
+
+        .description h3 {
+
+            color: #166534;
+
+            margin-top: 0;
+
+            margin-bottom: 12px;
+        }
+
+
+        .description p {
+
+            color: #555;
+
+            line-height: 1.6;
+
+            margin-bottom: 0;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .buttons {
+
+            margin-top: 30px;
+        }
+
+
+        .button {
+
+            display: inline-block;
+
+            padding: 11px 18px;
+
+            border-radius: 5px;
+
+            text-decoration: none;
+
+            margin-right: 10px;
+
+            font-weight: bold;
+
+            font-size: 15px;
+        }
+
+
+        /* =========================
+           BACK BUTTON
+        ========================= */
+
+        .back-button {
+
+            background: #6b7280;
+
+            color: white;
+        }
+
+
+        .back-button:hover {
+
+            background: #4b5563;
+        }
+
+
+        /* =========================
+           EDIT BUTTON
+        ========================= */
+
+        .edit-button {
+
+            background: #6b7280;
+
+            color: white;
+        }
+
+
+        .edit-button:hover {
+
+            background: #4b5563;
+        }
+
+
+        /* =========================
+           DELETE BUTTON
+        ========================= */
+
+        .delete-button {
+
+            background: #dc2626;
+
+            color: white;
+        }
+
+
+        .delete-button:hover {
+
+            background: #b91c1c;
+        }
+
+
+        /* =========================
+           RETURN BUTTON
+        ========================= */
+
+        .return-button {
+
+            background: #166534;
+
+            color: white;
+        }
+
+
+        .return-button:hover {
+
+            background: #14532d;
+        }
+
+
+        /* =========================
+           BORROW BUTTON
+        ========================= */
+
+        .borrow-button {
+
+            background: #166534;
+
+            color: white;
+        }
+
+
+        .borrow-button:hover {
+
+            background: #14532d;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .container {
+
+                width: 94%;
+
+                margin: 30px auto;
+            }
+
+
+            .book-card {
+
+                padding: 25px;
+            }
+
+
+            .book-card h1 {
+
+                font-size: 26px;
+            }
+
+
+            .buttons {
+
+                display: flex;
+
+                flex-wrap: wrap;
+
+                gap: 10px;
+            }
+
+
+            .button {
+
+                margin-right: 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         MAIN CONTAINER
+    ========================= -->
+
+    <div class="container">
+
+
+        <div class="book-card">
+
+
+            <!-- =========================
+                 BOOK TITLE
+            ========================= -->
+
+            <h1>
+                {{ book.title }}
+            </h1>
+
+
+
+            <!-- =========================
+                 BOOK INFORMATION
+            ========================= -->
+
+            <div class="book-info">
+
+
+                <!-- AUTHOR -->
+
+                <p>
+
+                    <strong>
+                        Author:
+                    </strong>
+
+                    {% for author in book.author.all %}
+
+                        {{ author.name }}
+
+                        {% if not forloop.last %}
+                            ,
+                        {% endif %}
+
+                    {% empty %}
+
+                        No author
+
+                    {% endfor %}
+
+                </p>
+
+
+
+                <!-- CATEGORY -->
+
+                <p>
+
+                    <strong>
+                        Category:
+                    </strong>
+
+                    {{ book.category.name }}
+
+                </p>
+
+
+
+                <!-- ISBN -->
+
+                <p>
+
+                    <strong>
+                        ISBN:
+                    </strong>
+
+                    {{ book.isbn }}
+
+                </p>
+
+
+
+                <!-- PRICE -->
+
+                <p>
+
+                    <strong>
+                        Price:
+                    </strong>
+
+                    ₹{{ book.price }}
+
+                </p>
+
+
+
+                <!-- PUBLISHED DATE -->
+
+                <p>
+
+                    <strong>
+                        Published Date:
+                    </strong>
+
+                    {{ book.published_date|date:"M d, Y" }}
+
+                </p>
+
+
+
+                <!-- STATUS -->
+
+                <p>
+
+                    <strong>
+                        Status:
+                    </strong>
+
+
+                    {% if book.is_available %}
+
+                        <span class="status-available">
+                            Available
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-borrowed">
+                            Borrowed
+                        </span>
+
+                    {% endif %}
+
+                </p>
+
+
+            </div>
+
+
+
+            <!-- =========================
+                 DESCRIPTION
+            ========================= -->
+
+            <div class="description">
+
+                <h3>
+                    Description
+                </h3>
+
+                <p>
+                    {{ book.description }}
+                </p>
+
+            </div>
+
+
+
+            <!-- =========================
+                 BUTTONS
+            ========================= -->
+
+            <div class="buttons">
+
+
+                <!-- BACK TO BOOKS -->
+
+                <a
+                    href="{% url 'book_list' %}"
+                    class="button back-button"
+                >
+                    ←
+                </a>
+
+
+
+                <!-- =========================
+                     LIBRARIAN BUTTONS
+                ========================= -->
+
+                {% if request.user.is_authenticated and request.user.userprofile.role == 'librarian' %}
+
+
+                    <!-- EDIT -->
+
+                    <a
+                        href="{% url 'book_edit' id=book.id %}"
+                        class="button edit-button"
+                    >
+                        Edit
+                    </a>
+
+
+                    <!-- DELETE -->
+
+                    <a
+                        href="{% url 'book_delete' id=book.id %}"
+                        class="button delete-button"
+                    >
+                        Delete
+                    </a>
+
+
+
+                    <!-- =========================
+                         RETURN BUTTON
+                         ONLY IF BORROWED
+                    ========================= -->
+
+                    {% if not book.is_available %}
+
+                        {% if borrow_record %}
+
+                            <a
+                                href="{% url 'return_book' id=borrow_record.id %}"
+                                class="button return-button"
+                            >
+                                Return
+                            </a>
+
+                        {% endif %}
+
+                    {% endif %}
+
+
+                {% endif %}
+
+
+
+                <!-- =========================
+                     STUDENT BORROW BUTTON
+                     ONLY IF AVAILABLE
+                ========================= -->
+
+                {% if request.user.is_authenticated and request.user.userprofile.role == 'student' %}
+
+                    {% if book.is_available %}
+
+                        <a
+                            href="{% url 'borrow_book' book_id=book.id %}"
+                            class="button borrow-button"
+                        >
+                            Borrow Book
+                        </a>
+
+                    {% endif %}
+
+                {% endif %}
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

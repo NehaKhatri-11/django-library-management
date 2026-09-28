@@ -19,11 +19,15 @@ from django.urls import path, include
 from django.shortcuts import redirect
 
 def root_redirect(request):
-    return redirect('book_list')
+    return redirect('login')
 
 urlpatterns = [
     path('', root_redirect),
     path('admin/', admin.site.urls),
     path('books/', include('books.urls')),
-    path('accounts/', include('django.contrib.auth.urls')),
+    path('accounts/', include('accounts.urls')),
 ]
+
+admin.site.site_header = "Library"   
+admin.site.site_title = "Library"            
+admin.site.index_title = "Welcome to Library Dashboard"

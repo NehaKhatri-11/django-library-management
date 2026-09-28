@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Borrowed Books</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            background: #166534;
+
+            color: white;
+
+            padding: 18px 40px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            font-size: 24px;
+
+            font-weight: bold;
+        }
+
+
+        .back-link {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            font-weight: normal;
+
+            background: rgba(255, 255, 255, 0.15);
+
+            padding: 9px 15px;
+
+            border-radius: 5px;
+        }
+
+
+        .back-link:hover {
+
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
+
+        .container {
+
+            width: 92%;
+
+            max-width: 1200px;
+
+            margin: 40px auto;
+        }
+
+
+        /* =========================
+           PAGE HEADER
+        ========================= */
+
+        .page-header {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 10px;
+
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+            margin-bottom: 25px;
+        }
+
+
+        .page-header h1 {
+
+            margin: 0 0 10px 0;
+
+            font-size: 30px;
+
+            color: #166534;
+        }
+
+
+        .page-header p {
+
+            margin: 0;
+
+            color: #666;
+
+            font-size: 16px;
+        }
+
+
+        /* =========================
+           TABLE CARD
+        ========================= */
+
+        .table-card {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 10px;
+
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+            overflow-x: auto;
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 800px;
+        }
+
+
+        /* =========================
+           TABLE HEADER
+        ========================= */
+
+        th {
+
+            background: #166534;
+
+            color: white;
+
+            padding: 15px;
+
+            text-align: left;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           TABLE DATA
+        ========================= */
+
+        td {
+
+            padding: 15px;
+
+            border-bottom: 1px solid #e5e7eb;
+
+            vertical-align: middle;
+
+            font-size: 14px;
+        }
+
+
+        tr:hover {
+
+            background: #f0fdf4;
+        }
+
+
+        /* =========================
+           BOOK NAME
+        ========================= */
+
+        .book-title {
+
+            font-weight: bold;
+
+            color: #222;
+        }
+
+
+        /* =========================
+           STUDENT NAME
+        ========================= */
+
+        .student-name {
+
+            font-weight: bold;
+
+            color: #333;
+        }
+
+
+        /* =========================
+           CATEGORY
+        ========================= */
+
+        .category {
+
+            color: #166534;
+
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           EMPTY
+        ========================= */
+
+        .empty-card {
+
+            background: white;
+
+            padding: 60px 30px;
+
+            text-align: center;
+
+            border-radius: 10px;
+
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+
+        .empty-icon {
+
+            font-size: 55px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .empty-card h2 {
+
+            margin: 0 0 10px 0;
+        }
+
+
+        .empty-card p {
+
+            color: #666;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+
+                padding: 15px 20px;
+
+                font-size: 20px;
+            }
+
+
+            .container {
+
+                width: 95%;
+
+                margin: 25px auto;
+            }
+
+
+            .page-header {
+
+                padding: 25px;
+            }
+
+
+            .table-card {
+
+                padding: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <div class="navbar">
+
+        <div>
+            📚 Borrowed Books
+        </div>
+
+        <a
+            href="{% url 'librarian_dashboard' %}"
+            class="back-link"
+        >
+            ← Dashboard
+        </a>
+
+    </div>
+
+    <!-- =========================
+         MAIN CONTAINER
+    ========================= -->
+
+    <div class="container">
+
+        <!-- =========================
+             PAGE HEADER
+        ========================= -->
+
+        <div class="page-header">
+
+            <h1>
+                Borrowed Books
+            </h1>
+
+            <p>
+                View all books currently borrowed by students.
+            </p>
+
+        </div>
+
+        {% if records %}
+
+
+            <!-- =========================
+                 TABLE
+            ========================= -->
+
+            <div class="table-card">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Student Name
+                            </th>
+
+                            <th>
+                                Book Name
+                            </th>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Borrowed On
+                            </th>
+
+                            <th>
+                                Due Date
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in records %}
+
+                            <tr>
+
+                                <!-- STUDENT NAME -->
+
+                                <td>
+
+                                    <div class="student-name">
+
+                                        {{ record.student.username }}
+
+                                    </div>
+
+                                </td>
+
+                                <!-- BOOK NAME -->
+
+                                <td>
+
+                                    <div class="book-title">
+
+                                        {{ record.book.title }}
+
+                                    </div>
+
+                                </td>
+
+                                <!-- CATEGORY -->
+
+                                <td>
+
+                                    <div class="category">
+
+                                        {{ record.book.category.name }}
+
+                                    </div>
+
+                                </td>
+
+                                <!-- BORROWED DATE -->
+
+                                <td>
+
+                                    {{ record.borrowed_at|date:"d M Y, h:i A" }}
+
+                                </td>
+
+                                <!-- DUE DATE -->
+
+                                <td>
+
+                                    {{ record.due_date|date:"d M Y" }}
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <!-- =========================
+                 NO BORROWED BOOKS
+            ========================= -->
+
+            <div class="empty-card">
+
+                <div class="empty-icon">
+                    📚
+                </div>
+
+                <h2>
+                    No Borrowed Books
+                </h2>
+
+                <p>
+                    There are currently no books borrowed by students.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
