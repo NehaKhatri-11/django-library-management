@@ -66,5 +66,5 @@ class Penalty(models.Model):
         return f"{self.borrow_record.student.username} - {self.borrow_record.book.title}"
 
     class Meta:
-            verbose_name_plural = "Panalties"
+            verbose_name_plural = "Penalties"
             

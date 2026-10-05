@@ -1,494 +1,229 @@
+{% extends 'books/base.html' %}
 
-<!DOCTYPE html>
-<html lang="en">
+{% block title %}
+    Librarian Dashboard
+{% endblock %}
 
-<head>
+{% block content %}
 
-    <meta charset="UTF-8">
+<div class="container py-5">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Welcome Section -->
+    <div class="card border-0 shadow-sm mb-4">
 
-    <title>Librarian Dashboard</title>
+        <div class="card-body p-4 p-md-5">
 
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-        }
-
-
-        /* =========================
-           NAVBAR
-        ========================= */
-
-        .navbar {
-            background: #166534;
-            color: white;
-
-            padding: 16px 40px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-        }
-
-
-        .navbar-title {
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-
-        /* =========================
-           LOGOUT
-        ========================= */
-
-        .logout {
-            background: white;
-            color: #166534;
-
-            text-decoration: none;
-
-            padding: 9px 15px;
-
-            border-radius: 5px;
-
-            font-size: 15px;
-            font-weight: bold;
-        }
-
-
-        .logout:hover {
-            background: #f0fdf4;
-        }
-
-
-        /* =========================
-           MAIN CONTAINER
-        ========================= */
-
-        .container {
-            width: 90%;
-            max-width: 1100px;
-
-            margin: 40px auto;
-        }
-
-
-        /* =========================
-           WELCOME CARD
-        ========================= */
-
-        .welcome-card {
-            background: white;
-
-            padding: 35px;
-
-            border-radius: 10px;
-
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-
-            margin-bottom: 30px;
-        }
-
-
-        .welcome-card h1 {
-            margin-top: 0;
-
-            font-size: 32px;
-        }
-
-
-        .welcome-card p {
-            color: #555;
-
-            font-size: 17px;
-        }
-
-
-        /* =========================
-           ROLE
-        ========================= */
-
-        .role {
-            display: inline-block;
-
-            background: #dcfce7;
-
-            color: #166534;
-
-            padding: 8px 15px;
-
-            border-radius: 20px;
-
-            font-weight: bold;
-        }
-
-
-        /* =========================
-           DASHBOARD CARDS
-        ========================= */
-
-        .dashboard-cards {
-
-            display: grid;
-
-            grid-template-columns: 1fr 1fr;
-
-            gap: 25px;
-        }
-
-
-        .card {
-
-            background: white;
-
-            padding: 30px;
-
-            border-radius: 10px;
-
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-
-            min-height: 180px;
-        }
-
-
-        .card h3 {
-
-            margin-top: 0;
-
-            margin-bottom: 15px;
-
-            color: #166534;
-
-            font-size: 21px;
-        }
-
-
-        .card p {
-
-            color: #555;
-
-            font-size: 16px;
-
-            margin-bottom: 15px;
-        }
-
-
-        /* =========================
-           TOTAL BOOKS NUMBER
-        ========================= */
-
-        .number {
-
-            font-size: 30px;
-
-            font-weight: bold;
-
-            margin-top: 15px;
-        }
-
-
-        /* =========================
-           BUTTON
-        ========================= */
-
-        .button {
-
-            display: inline-block;
-
-            background: #166534;
-
-            color: white;
-
-            text-decoration: none;
-
-            padding: 12px 20px;
-
-            border-radius: 5px;
-
-            margin-top: 10px;
-
-            font-weight: bold;
-        }
-
-
-        .button:hover {
-
-            background: #14532d;
-        }
-
-
-        /* =========================
-           MOBILE
-        ========================= */
-
-        @media (max-width: 700px) {
-
-            .dashboard-cards {
-
-                grid-template-columns: 1fr;
-            }
-
-
-            .navbar {
-
-                padding: 15px 20px;
-            }
-
-
-            .navbar-title {
-
-                font-size: 20px;
-            }
-
-
-            .container {
-
-                width: 92%;
-            }
-
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-    <!-- =========================
-         NAVBAR
-    ========================= -->
-
-    <div class="navbar">
-
-        <!-- Library Name -->
-
-        <div class="navbar-title">
-
-            📚 Library Management System
-
-        </div>
-
-        <!-- Logout -->
-
-        {% if request.user.is_authenticated %}
-
-            <a
-                href="{% url 'logout' %}"
-                class="logout"
-            >
-                Logout
-            </a>
-
-        {% endif %}
-
-    </div>
-
-    <!-- =========================
-         MAIN CONTAINER
-    ========================= -->
-
-    <div class="container">
-
-        <!-- =========================
-             WELCOME SECTION
-        ========================= -->
-
-        <div class="welcome-card">
-
-            <h1>
-
+            <h1 class="fw-bold text-success mb-2">
                 Welcome, {{ request.user.username }}!
-
             </h1>
 
-            <p>
-
+            <p class="text-secondary mb-3">
                 Welcome to your librarian dashboard.
-
             </p>
 
-            <span class="role">
-
+            <span class="badge bg-success fs-6">
                 Role: {{ profile.get_role_display }}
-
             </span>
 
         </div>
 
-        <!-- =========================
-             DASHBOARD CARDS
-        ========================= -->
+    </div>
 
-        <div class="dashboard-cards">
 
-            <!-- =========================
-                 TOTAL BOOKS
-            ========================= -->
+    <!-- Dashboard Cards -->
+    <div class="row g-4">
 
-            <div class="card">
 
-                <h3>
-                    Total Books
-                </h3>
+        <!-- Total Books -->
+        <div class="col-12 col-md-6">
 
-                <p>
-                    Total number of books in the library:
-                </p>
+            <div class="card border-0 shadow-sm h-100">
 
-                <div class="number">
+                <div class="card-body p-4">
 
-                    {{ total_books }}
+                    <h3 class="fw-bold text-success mb-3">
+                        Total Books
+                    </h3>
+
+                    <p class="text-secondary">
+                        Total number of books in the library:
+                    </p>
+
+                    <div class="display-6 fw-bold text-success">
+                        {{ total_books }}
+                    </div>
 
                 </div>
 
             </div>
 
-            <!-- =========================
-                 MANAGE BOOKS
-            ========================= -->
-
-            <div class="card">
-
-                <h3>
-                    Manage Books
-                </h3>
-
-                <p>
-                    Add, update and delete books.
-                </p>
-
-                <a
-                    href="{% url 'book_list' %}"
-                    class="button"
-                >
-                    Manage Books
-                </a>
-
-            </div>
-
-            <!-- =========================
-                 MANAGE CATEGORIES
-            ========================= -->
-
-            <div class="card">
-
-                <h3>
-                    Manage Categories
-                </h3>
-
-                <p>
-                    Add, edit and delete library categories.
-                </p>
-
-                <a
-                    href="{% url 'category_list' %}"
-                    class="button"
-                >
-                    Manage Categories
-                </a>
-
-            </div>
-
-            <!-- =========================
-                 MANAGE AUTHORS
-            ========================= -->
-
-            <div class="card">
-
-                <h3>
-                    Manage Authors
-                </h3>
-
-                <p>
-                    Add, edit and delete author details.
-                </p>
-
-                <a
-                    href="{% url 'author_list' %}"
-                    class="button"
-                >
-                    Manage Authors
-                </a>
-
-            </div>
-
-            <!-- =========================
-                 OVERDUE BOOKS
-            ========================= -->
-
-            <div class="card">
-
-                <h3>
-                    Overdue Books
-                </h3>
-
-                <p>
-                    View books that have passed their due date.
-                </p>
-
-                <a
-                    href="{% url 'overdue_books' %}"
-                    class="button"
-                >
-                    View Overdue Books
-                </a>
-
-            </div>
-
-            <!-- =========================
-                 BORROWED BOOKS
-            ========================= -->
-
-            <div class="card">
-
-                <h3>
-                    Borrowed Books
-                </h3>
-
-                <p>
-                    View books currently borrowed by students.
-                </p>
-
-                <a
-                    href="{% url 'borrowings' %}"
-                    class="button"
-                >
-                    View Borrowed Books
-                </a>
-
-            </div>
-
-            <div class="card">
-
-    <h3>
-        💰 Penalties
-    </h3>
-
-    <p>
-        Manage book penalties
-    </p>
-
-    <a href="{% url 'penalty_list' %}" class="button">
-        View Penalties
-    </a>
-
-</div>
         </div>
+
+
+        <!-- Manage Books -->
+        <div class="col-12 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold text-success mb-3">
+                        Manage Books
+                    </h3>
+
+                    <p class="text-secondary">
+                        Add, update and delete books.
+                    </p>
+
+                    <a href="{% url 'book_list' %}"
+                       class="btn btn-success">
+                        Manage Books
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Manage Categories -->
+        <div class="col-12 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold text-success mb-3">
+                        Manage Categories
+                    </h3>
+
+                    <p class="text-secondary">
+                        Add, edit and delete library categories.
+                    </p>
+
+                    <a href="{% url 'category_list' %}"
+                       class="btn btn-success">
+                        Manage Categories
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Manage Authors -->
+        <div class="col-12 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold text-success mb-3">
+                        Manage Authors
+                    </h3>
+
+                    <p class="text-secondary">
+                        Add, edit and delete author details.
+                    </p>
+
+                    <a href="{% url 'author_list' %}"
+                       class="btn btn-success">
+                        Manage Authors
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Overdue Books -->
+        <div class="col-12 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold text-success mb-3">
+                        Overdue Books
+                    </h3>
+
+                    <p class="text-secondary">
+                        View books that have passed their due date.
+                    </p>
+
+                    <a href="{% url 'overdue_books' %}"
+                       class="btn btn-success">
+                        View Overdue Books
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Borrowed Books -->
+        <div class="col-12 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold text-success mb-3">
+                        Borrowed Books
+                    </h3>
+
+                    <p class="text-secondary">
+                        View books currently borrowed by students.
+                    </p>
+
+                    <a href="{% url 'borrowings' %}"
+                       class="btn btn-success">
+                        View Borrowed Books
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Penalties -->
+        <div class="col-12 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold text-success mb-3">
+                        💰 Penalties
+                    </h3>
+
+                    <p class="text-secondary">
+                        Manage book penalties.
+                    </p>
+
+                    <a href="{% url 'penalty_list' %}"
+                       class="btn btn-success">
+                        View Penalties
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
 
     </div>
 
-</body>
+</div>
 
-</html>
+{% endblock %}

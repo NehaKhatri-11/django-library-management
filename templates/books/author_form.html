@@ -1,134 +1,145 @@
 {% extends 'books/base.html' %}
 
+{% block title %}
+    {{ title }}
+{% endblock %}
+
 {% block content %}
 
-<style>
+<div class="container py-5">
 
-    .form-container {
-        width: 90%;
-        max-width: 700px;
-        margin: 50px auto;
-    }
+    <div class="row justify-content-center">
 
-    .form-card {
-        background: white;
-        padding: 35px;
-        border-radius: 10px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    }
+        <div class="col-12 col-md-8 col-lg-7">
 
-    .form-title {
-        color: #166534;
-        margin-top: 0;
-        margin-bottom: 30px;
-    }
+            <div class="card border-0 shadow-sm">
 
-    .form-group {
-        margin-bottom: 20px;
-    }
+                <!-- HEADER -->
 
-    .form-group label {
-        display: block;
-        margin-bottom: 8px;
-        font-weight: bold;
-    }
+                <div class="card-header bg-success text-white py-3">
 
-    .form-group input,
-    .form-group textarea {
-        width: 100%;
-        padding: 12px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-        font-size: 15px;
-    }
+                    <h3 class="mb-0">
+                        {{ title }}
+                    </h3>
 
-    .form-group textarea {
-        min-height: 120px;
-        resize: vertical;
-    }
-
-    .save-button {
-        background: #166534;
-        color: white;
-        border: none;
-        padding: 12px 20px;
-        border-radius: 5px;
-        cursor: pointer;
-    }
-
-    .cancel-button {
-        display: inline-block;
-        background: #6b7280;
-        color: white;
-        text-decoration: none;
-        padding: 12px 20px;
-        border-radius: 5px;
-        margin-left: 8px;
-    }
-
-</style>
+                </div>
 
 
-<div class="form-container">
+                <!-- FORM -->
 
-    <div class="form-card">
+                <div class="card-body p-4 p-md-5">
 
-        <h2 class="form-title">
-            {{ title }}
-        </h2>
+                    <form method="POST">
 
-
-        <form method="POST">
-
-            {% csrf_token %}
+                        {% csrf_token %}
 
 
-            <div class="form-group">
+                        <!-- AUTHOR NAME -->
 
-                <label for="{{ form.name.id_for_label }}">
-                    Author Name
-                </label>
+                        <div class="mb-4">
 
-                {{ form.name }}
+                            <label
+                                for="{{ form.name.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                Author Name
+                            </label>
+
+                            {{ form.name }}
+
+                            {% if form.name.errors %}
+
+                                <div class="text-danger small mt-1">
+
+                                    {{ form.name.errors }}
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="mb-4">
+
+                            <label
+                                for="{{ form.email.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                Email Address
+                            </label>
+
+                            {{ form.email }}
+
+                            {% if form.email.errors %}
+
+                                <div class="text-danger small mt-1">
+
+                                    {{ form.email.errors }}
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- BIO -->
+
+                        <div class="mb-4">
+
+                            <label
+                                for="{{ form.bio.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                Biography
+                            </label>
+
+                            {{ form.bio }}
+
+                            {% if form.bio.errors %}
+
+                                <div class="text-danger small mt-1">
+
+                                    {{ form.bio.errors }}
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- BUTTONS -->
+
+                        <div class="d-flex gap-2 pt-2">
+
+                            <button
+                                type="submit"
+                                class="btn btn-success px-4"
+                            >
+                                Save Author
+                            </button>
+
+
+                            <a
+                                href="{% url 'author_list' %}"
+                                class="btn btn-secondary px-4"
+                            >
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
 
             </div>
 
-
-            <div class="form-group">
-
-                <label for="{{ form.email.id_for_label }}">
-                    Email
-                </label>
-
-                {{ form.email }}
-
-            </div>
-
-
-            <div class="form-group">
-
-                <label for="{{ form.bio.id_for_label }}">
-                    Bio
-                </label>
-
-                {{ form.bio }}
-
-            </div>
-
-
-            <button type="submit" class="save-button">
-                Save Author
-            </button>
-
-
-            <a
-                href="{% url 'author_list' %}"
-                class="cancel-button"
-            >
-                Cancel
-            </a>
-
-        </form>
+        </div>
 
     </div>
 

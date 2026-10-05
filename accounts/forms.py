@@ -1,5 +1,7 @@
 from django import forms
+from django.contrib.auth.forms import PasswordChangeForm
 from .models import CustomUser, UserProfile
+
 
 class SignupForm(forms.ModelForm):
 
@@ -97,4 +99,26 @@ class SignupForm(forms.ModelForm):
                 )
 
         return cleaned_data
-    
+
+
+# Password Change Form
+class CustomPasswordChangeForm(PasswordChangeForm):
+
+    def __init__(self, *args, **kwargs):
+
+        super().__init__(*args, **kwargs)
+
+        self.fields['old_password'].widget.attrs.update({
+            'class': 'form-control',
+            'placeholder': 'Enter current password'
+        })
+
+        self.fields['new_password1'].widget.attrs.update({
+            'class': 'form-control',
+            'placeholder': 'Enter new password'
+        })
+
+        self.fields['new_password2'].widget.attrs.update({
+            'class': 'form-control',
+            'placeholder': 'Confirm new password'
+        })

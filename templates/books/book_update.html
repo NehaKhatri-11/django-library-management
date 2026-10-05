@@ -1,347 +1,254 @@
 {% extends 'books/base.html' %}
 
+{% block title %}
+    Edit Book
+{% endblock %}
+
 {% block content %}
 
-<style>
+<div class="container py-5">
 
-    .edit-container {
-        width: 90%;
-        max-width: 950px;
-        margin: 40px auto;
-    }
+    <div class="row justify-content-center">
 
-    .edit-card {
-        background: white;
-        padding: 35px;
-        border-radius: 12px;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-    }
+        <div class="col-12 col-lg-9">
 
-    /* Header */
+            <div class="card border-0 shadow-sm">
 
-    .edit-header {
-        border-bottom: 2px solid #e5e7eb;
-        padding-bottom: 20px;
-        margin-bottom: 30px;
-    }
+                <div class="card-body p-4 p-md-5">
 
-    .edit-header h2 {
-        margin: 0 0 8px 0;
-        color: #166534;
-        font-size: 30px;
-    }
+                    <!-- Header -->
+                    <div class="border-bottom pb-3 mb-4">
 
-    .edit-header p {
-        margin: 0;
-        color: #666;
-        font-size: 15px;
-    }
+                        <h2 class="fw-bold text-success mb-2">
+                            Edit Book
+                        </h2>
 
-    /* Form */
+                        <p class="text-secondary mb-0">
+                            Update the details of
+                            <strong>{{ book.title }}</strong>
+                        </p>
 
-    .form-group {
-        margin-bottom: 20px;
-    }
+                    </div>
 
-    .form-group label {
-        display: block;
-        margin-bottom: 8px;
-        font-weight: bold;
-        color: #333;
-    }
 
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-        width: 100%;
-        padding: 12px;
-        border: 1px solid #d1d5db;
-        border-radius: 6px;
-        font-size: 15px;
-        background: white;
-        box-sizing: border-box;
-    }
+                    <!-- Form -->
+                    <form method="POST">
 
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-        outline: none;
-        border-color: #166534;
-        box-shadow: 0 0 0 2px rgba(22, 101, 52, 0.10);
-    }
+                        {% csrf_token %}
 
-    /* Two columns */
 
-    .form-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-    }
+                        <!-- Book Title -->
+                        <div class="mb-4">
 
-    /* Available checkbox */
+                            <label
+                                for="{{ form.title.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                Book Title
+                            </label>
 
-    .availability {
-        background: #f0fdf4;
-        border: 1px solid #bbf7d0;
-        padding: 15px;
-        border-radius: 7px;
-        margin-bottom: 25px;
-    }
+                            {{ form.title }}
 
-    .availability label {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-weight: bold;
-        color: #166534;
-    }
+                            {% if form.title.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.title.errors }}
+                                </div>
+                            {% endif %}
 
-    .availability input {
-        width: 18px;
-        height: 18px;
-    }
+                        </div>
 
-    /* Buttons */
 
-    .form-actions {
-        display: flex;
-        gap: 12px;
-        margin-top: 30px;
-        padding-top: 25px;
-        border-top: 1px solid #e5e7eb;
-    }
+                        <!-- Author -->
+                        <div class="mb-4">
 
-    .save-button {
-        background: #166534;
-        color: white;
-        border: none;
-        padding: 12px 22px;
-        border-radius: 6px;
-        font-size: 15px;
-        font-weight: bold;
-        cursor: pointer;
-    }
+                            <label
+                                for="{{ form.author.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                Author
+                            </label>
 
-    .save-button:hover {
-        background: #14532d;
-    }
+                            {{ form.author }}
 
-    .cancel-button {
-        background: #6b7280;
-        color: white;
-        text-decoration: none;
-        padding: 12px 22px;
-        border-radius: 6px;
-        font-size: 15px;
-        font-weight: bold;
-    }
+                            {% if form.author.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.author.errors }}
+                                </div>
+                            {% endif %}
 
-    .cancel-button:hover {
-        background: #4b5563;
-    }
+                        </div>
 
-    /* Errors */
 
-    .errorlist {
-        color: #dc2626;
-        margin: 5px 0;
-        padding-left: 20px;
-        font-size: 14px;
-    }
+                        <!-- ISBN -->
+                        <div class="mb-4">
 
-    /* Mobile */
+                            <label
+                                for="{{ form.isbn.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                ISBN
+                            </label>
 
-    @media (max-width: 700px) {
+                            {{ form.isbn }}
 
-        .edit-container {
-            width: 95%;
-        }
+                            {% if form.isbn.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.isbn.errors }}
+                                </div>
+                            {% endif %}
 
-        .edit-card {
-            padding: 25px;
-        }
+                        </div>
 
-        .form-row {
-            grid-template-columns: 1fr;
-            gap: 0;
-        }
 
-        .form-actions {
-            flex-direction: column;
-        }
+                        <!-- Price -->
+                        <div class="mb-4">
 
-        .save-button,
-        .cancel-button {
-            width: 100%;
-            text-align: center;
-        }
+                            <label
+                                for="{{ form.price.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                Price
+                            </label>
 
-    }
+                            {{ form.price }}
 
-</style>
+                            {% if form.price.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.price.errors }}
+                                </div>
+                            {% endif %}
 
-<div class="edit-container">
+                        </div>
 
-    <div class="edit-card">
 
-        <!-- Header -->
+                        <!-- Published Date + Category -->
+                        <div class="row g-3 mb-4">
 
-        <div class="edit-header">
+                            <!-- Published Date -->
+                            <div class="col-12 col-md-6">
 
-            <h2>
-                Edit Book
-            </h2>
+                                <label
+                                    for="{{ form.published_date.id_for_label }}"
+                                    class="form-label fw-semibold"
+                                >
+                                    Published Date
+                                </label>
 
-            <p>
-                Update the details of <strong>{{ book.title }}</strong>
-            </p>
+                                {{ form.published_date }}
+
+                                {% if form.published_date.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {{ form.published_date.errors }}
+                                    </div>
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- Category -->
+                            <div class="col-12 col-md-6">
+
+                                <label
+                                    for="{{ form.category.id_for_label }}"
+                                    class="form-label fw-semibold"
+                                >
+                                    Category
+                                </label>
+
+                                {{ form.category }}
+
+                                {% if form.category.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {{ form.category.errors }}
+                                    </div>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Description -->
+                        <div class="mb-4">
+
+                            <label
+                                for="{{ form.description.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                Description
+                            </label>
+
+                            {{ form.description }}
+
+                            {% if form.description.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ form.description.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- Availability -->
+                        <div class="card bg-success bg-opacity-10
+                                    border-success border-opacity-25 mb-4">
+
+                            <div class="card-body">
+
+                                <div class="form-check">
+
+                                    {{ form.is_available }}
+
+                                    <label
+                                        for="{{ form.is_available.id_for_label }}"
+                                        class="form-check-label fw-semibold"
+                                    >
+                                        Book is currently available
+                                    </label>
+
+                                </div>
+
+                                {% if form.is_available.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {{ form.is_available.errors }}
+                                    </div>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Buttons -->
+                        <div class="border-top pt-4">
+
+                            <div class="d-flex flex-wrap gap-2">
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-success px-4"
+                                >
+                                    💾 Save Changes
+                                </button>
+
+                                <a
+                                    href="{% url 'book_list' %}"
+                                    class="btn btn-secondary px-4"
+                                >
+                                    Cancel
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
 
         </div>
-
-        <form method="POST">
-
-            {% csrf_token %}
-
-
-            <!-- Title -->
-
-            <div class="form-group">
-
-                <label for="{{ form.title.id_for_label }}">
-                    Book Title
-                </label>
-
-                {{ form.title }}
-
-                {{ form.title.errors }}
-
-            </div>
-
-            <!-- Author -->
-
-            <div class="form-group">
-
-                <label for="{{ form.author.id_for_label }}">
-                    Author
-                </label>
-
-                {{ form.author }}
-
-                {{ form.author.errors }}
-
-            </div>
-
-            <!-- ISBN -->
-
-            <div class="form-group">
-
-                <label for="{{ form.isbn.id_for_label }}">
-                    ISBN
-                </label>
-
-                {{ form.isbn }}
-
-                {{ form.isbn.errors }}
-
-            </div>
-
-            <!-- Price -->
-
-            <div class="form-group">
-
-                <label for="{{ form.price.id_for_label }}">
-                    Price
-                </label>
-
-                {{ form.price }}
-
-                {{ form.price.errors }}
-
-            </div>
-
-            <!-- Published Date + Category -->
-
-            <div class="form-row">
-
-                <div class="form-group">
-
-                    <label for="{{ form.published_date.id_for_label }}">
-                        Published Date
-                    </label>
-
-                    {{ form.published_date }}
-
-                    {{ form.published_date.errors }}
-
-                </div>
-
-                <div class="form-group">
-
-                    <label for="{{ form.category.id_for_label }}">
-                        Category
-                    </label>
-
-                    {{ form.category }}
-
-                    {{ form.category.errors }}
-
-                </div>
-
-            </div>
-
-            <!-- Description -->
-
-            <div class="form-group">
-
-                <label for="{{ form.description.id_for_label }}">
-                    Description
-                </label>
-
-                {{ form.description }}
-
-                {{ form.description.errors }}
-
-            </div>
-
-            <!-- Availability -->
-
-            <div class="availability">
-
-                <label for="{{ form.is_available.id_for_label }}">
-
-                    {{ form.is_available }}
-
-                    Book is currently available
-
-                </label>
-
-                {{ form.is_available.errors }}
-
-            </div>
-
-            <!-- Buttons -->
-
-            <div class="form-actions">
-
-                <button
-                    type="submit"
-                    class="save-button"
-                >
-                    💾 Save Changes
-                </button>
-
-                <a
-                    href="{% url 'book_list' %}"
-                    class="cancel-button"
-                >
-                    Cancel
-                </a>
-
-            </div>
-
-
-        </form>
-
 
     </div>
 

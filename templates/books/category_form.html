@@ -1,169 +1,115 @@
 {% extends 'books/base.html' %}
 
+{% block title %}
+    {{ title }}
+{% endblock %}
+
 {% block content %}
 
-<style>
+<div class="container py-5">
 
-    .category-form-container {
-        width: 90%;
-        max-width: 700px;
-        margin: 50px auto;
-    }
+    <div class="row justify-content-center">
 
-    .form-card {
-        background: white;
-        padding: 35px;
-        border-radius: 10px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    }
+        <div class="col-12 col-md-8 col-lg-7">
 
-    .form-title {
-        margin-top: 0;
-        margin-bottom: 30px;
-        color: #166534;
-        font-size: 28px;
-    }
+            <div class="card border-0 shadow-sm">
 
-    .form-group {
-        margin-bottom: 22px;
-    }
+                <!-- HEADER -->
 
-    .form-group label {
-        display: block;
-        margin-bottom: 8px;
-        font-weight: bold;
-        color: #333;
-    }
+                <div class="card-header bg-success text-white py-3">
 
-    .form-group input,
-    .form-group textarea {
-        width: 100%;
-        padding: 12px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-        font-size: 16px;
-        font-family: Arial, sans-serif;
-    }
+                    <h3 class="mb-0">
+                        {{ title }}
+                    </h3>
 
-    .form-group input:focus,
-    .form-group textarea:focus {
-        outline: none;
-        border-color: #166534;
-    }
+                </div>
 
-    .form-group textarea {
-        min-height: 120px;
-        resize: vertical;
-    }
 
-    .required {
-        color: red;
-    }
+                <!-- FORM -->
 
-    .form-actions {
-        margin-top: 25px;
-    }
+                <div class="card-body p-4 p-md-5">
 
-    .save-button {
-        background: #166534;
-        color: white;
-        border: none;
-        padding: 12px 22px;
-        border-radius: 5px;
-        cursor: pointer;
-        font-size: 15px;
-    }
+                    <form method="POST">
 
-    .save-button:hover {
-        background: #14532d;
-    }
+                        {% csrf_token %}
 
-    .cancel-button {
-        display: inline-block;
-        background: #6b7280;
-        color: white;
-        text-decoration: none;
-        padding: 12px 22px;
-        border-radius: 5px;
-        margin-left: 8px;
-    }
 
-    .error {
-        color: #dc2626;
-        margin-top: 5px;
-        font-size: 14px;
-    }
+                        <!-- CATEGORY NAME -->
 
-</style>
+                        <div class="mb-4">
 
-<div class="category-form-container">
+                            <label
+                                for="{{ form.name.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                Category Name
+                                <span class="text-danger">*</span>
+                            </label>
 
-    <div class="form-card">
+                            {{ form.name }}
 
-        <h2 class="form-title">
-            {{ title }}
-        </h2>
+                            {% if form.name.errors %}
 
-        <form method="POST">
+                                <div class="text-danger small mt-1">
+                                    {{ form.name.errors }}
+                                </div>
 
-            {% csrf_token %}
+                            {% endif %}
 
-            <!-- Category Name -->
-            <div class="form-group">
+                        </div>
 
-                <label for="{{ form.name.id_for_label }}">
-                    Category Name
-                    <span class="required">*</span>
-                </label>
 
-                {{ form.name }}
+                        <!-- DESCRIPTION -->
 
-                {% if form.name.errors %}
+                        <div class="mb-4">
 
-                    <div class="error">
-                        {{ form.name.errors }}
-                    </div>
+                            <label
+                                for="{{ form.description.id_for_label }}"
+                                class="form-label fw-semibold"
+                            >
+                                Description
+                            </label>
 
-                {% endif %}
+                            {{ form.description }}
+
+                            {% if form.description.errors %}
+
+                                <div class="text-danger small mt-1">
+                                    {{ form.description.errors }}
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- BUTTONS -->
+
+                        <div class="d-flex gap-2 pt-2">
+
+                            <button
+                                type="submit"
+                                class="btn btn-success px-4"
+                            >
+                                Save Category
+                            </button>
+
+                            <a
+                                href="{% url 'category_list' %}"
+                                class="btn btn-secondary px-4"
+                            >
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
 
             </div>
 
-            <!-- Description -->
-            <div class="form-group">
-
-                <label for="{{ form.description.id_for_label }}">
-                    Description
-                </label>
-
-                {{ form.description }}
-
-                {% if form.description.errors %}
-
-                    <div class="error">
-                        {{ form.description.errors }}
-                    </div>
-
-                {% endif %}
-
-            </div>
-
-            <!-- Buttons -->
-            <div class="form-actions">
-
-                <button type="submit" class="save-button">
-                    Save Category
-                </button>
-
-                <a
-                    href="{% url 'category_list' %}"
-                    class="cancel-button"
-                >
-                    Cancel
-                </a>
-
-            </div>
-
-        </form>
+        </div>
 
     </div>
 

@@ -1,242 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'books/base.html' %}
 
-<head>
+{% block title %}
+    Confirm Return
+{% endblock %}
 
-    <meta charset="UTF-8">
+{% block content %}
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<div class="container py-5">
 
-    <title>Confirm Return</title>
+    <div class="row justify-content-center">
 
+        <div class="col-12 col-md-8 col-lg-6">
 
-    <style>
+            <div class="card border-0 shadow-sm">
 
-        * {
-            box-sizing: border-box;
-        }
+                <div class="card-body p-4 p-md-5 text-center">
 
-        body {
-            margin: 0;
+                    <!-- Heading -->
+                    <h1 class="fw-bold text-success mb-4">
+                        Confirm Return
+                    </h1>
 
-            font-family: Arial, sans-serif;
 
-            background: #f4f6f9;
+                    <!-- Message -->
+                    <p class="text-secondary fs-5 mb-3">
+                        Are you sure you want to return this book?
+                    </p>
 
-            color: #333;
-        }
 
+                    <!-- Book Name -->
+                    <div class="alert alert-success fw-bold fs-5">
+                        {{ record.book.title }}
+                    </div>
 
-        /* =========================
-           NAVBAR
-        ========================= */
 
-        .navbar {
+                    <!-- Student -->
+                    <p class="text-secondary mb-4">
+                        Borrowed by:
+                        <strong class="text-dark">
+                            {{ record.student.username }}
+                        </strong>
+                    </p>
 
-            background: #166534;
 
-            color: white;
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-center
+                                flex-wrap gap-2">
 
-            padding: 18px 40px;
+                        <!-- YES -->
+                        <form
+                            method="POST"
+                            action="{% url 'return_book' id=record.id %}"
+                        >
 
-            font-size: 24px;
+                            {% csrf_token %}
 
-            font-weight: bold;
-        }
+                            <button
+                                type="submit"
+                                class="btn btn-success px-4"
+                            >
+                                Yes, Return Book
+                            </button>
 
+                        </form>
 
-        /* =========================
-           CONTAINER
-        ========================= */
 
-        .container {
+                        <!-- CANCEL -->
+                        <a
+                            href="{% url 'overdue_books' %}"
+                            class="btn btn-secondary px-4"
+                        >
+                            Cancel
+                        </a>
 
-            width: 90%;
+                    </div>
 
-            max-width: 600px;
-
-            margin: 80px auto;
-        }
-
-
-        /* =========================
-           CONFIRM CARD
-        ========================= */
-
-        .confirm-card {
-
-            background: white;
-
-            padding: 40px;
-
-            border-radius: 10px;
-
-            text-align: center;
-
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-        }
-
-
-        .confirm-card h1 {
-
-            color: #166534;
-
-            margin-top: 0;
-
-            margin-bottom: 20px;
-        }
-
-
-        .confirm-card p {
-
-            color: #555;
-
-            font-size: 17px;
-
-            line-height: 1.6;
-        }
-
-
-        .book-name {
-
-            color: #166534;
-
-            font-weight: bold;
-
-            font-size: 20px;
-        }
-
-
-        /* =========================
-           BUTTONS
-        ========================= */
-
-        .buttons {
-
-            margin-top: 30px;
-
-            display: flex;
-
-            justify-content: center;
-
-            gap: 15px;
-        }
-
-
-        .button {
-
-            padding: 12px 22px;
-
-            border-radius: 5px;
-
-            text-decoration: none;
-
-            font-weight: bold;
-
-            border: none;
-
-            cursor: pointer;
-
-            font-size: 15px;
-        }
-
-
-        .yes-button {
-
-            background: #166534;
-
-            color: white;
-        }
-
-
-        .yes-button:hover {
-
-            background: #14532d;
-        }
-
-
-        .cancel-button {
-
-            background: #e5e7eb;
-
-            color: #333;
-        }
-
-
-        .cancel-button:hover {
-
-            background: #d1d5db;
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-    <!-- NAVBAR -->
-
-    <div class="navbar">
-
-        Library Management System
-
-    </div>
-
-    <!-- CONFIRMATION -->
-
-    <div class="container">
-
-        <div class="confirm-card">
-
-            <h1>
-                Confirm Return
-            </h1>
-
-            <p>
-                Are you sure you want to return this book?
-            </p>
-
-            <p class="book-name">
-                {{ record.book.title }}
-            </p>
-
-            <p>
-                Borrowed by:
-                <strong>
-                    {{ record.student.username }}
-                </strong>
-            </p>
-
-            <!-- BUTTONS -->
-
-            <div class="buttons">
-
-                <!-- YES -->
-
-                <form
-                    method="POST"
-                    action="{% url 'return_book' id=record.id %}"
-                >
-
-                    {% csrf_token %}
-
-                    <button
-                        type="submit"
-                        class="button yes-button"
-                    >
-                        Yes, Return Book
-                    </button>
-
-                </form>
-
-                <!-- CANCEL -->
-
-                <a
-                    href="{% url 'overdue_books' %}"
-                    class="button cancel-button"
-                >
-                    Cancel
-                </a>
+                </div>
 
             </div>
 
@@ -244,6 +83,6 @@
 
     </div>
 
-</body>
+</div>
 
-</html>
+{% endblock %}

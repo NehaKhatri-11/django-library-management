@@ -6,401 +6,205 @@
 
 {% block content %}
 
-<style>
+<div class="container py-5">
 
-    .penalty-page {
-        max-width: 1200px;
-        margin: 40px auto;
-        padding: 0 20px;
-    }
+    <!-- Page Header -->
+    <div class="mb-4">
 
-
-    /* =========================
-       HEADER
-    ========================= */
-
-    .page-header {
-        margin-bottom: 25px;
-    }
-
-
-    .page-header h1 {
-        color: #166534;
-        margin: 0;
-    }
-
-
-    .page-header p {
-        color: #666;
-        margin-top: 8px;
-    }
-
-
-    /* =========================
-       TABLE
-    ========================= */
-
-    .table-box {
-        background: white;
-        border-radius: 10px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        overflow-x: auto;
-    }
-
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
-    }
-
-
-    th {
-        background: #166534;
-        color: white;
-        padding: 14px;
-        text-align: left;
-    }
-
-
-    td {
-        padding: 14px;
-        border-bottom: 1px solid #eee;
-        color: #555;
-    }
-
-
-    tr:last-child td {
-        border-bottom: none;
-    }
-
-
-    /* =========================
-       STUDENT / BOOK
-    ========================= */
-
-    .student-name {
-        font-weight: bold;
-        color: #333;
-    }
-
-
-    .book-name {
-        font-weight: bold;
-        color: #166534;
-    }
-
-
-    .total {
-        font-weight: bold;
-        color: #333;
-    }
-
-
-    /* =========================
-       STATUS
-    ========================= */
-
-    .paid {
-        color: #166534;
-        font-weight: bold;
-    }
-
-
-    .unpaid {
-        color: #dc2626;
-        font-weight: bold;
-    }
-
-
-    /* =========================
-       MARK AS PAID BUTTON
-    ========================= */
-
-    .paid-button {
-        background: #166534;
-        color: white;
-
-        border: none;
-
-        padding: 8px 12px;
-
-        border-radius: 5px;
-
-        cursor: pointer;
-
-        font-weight: bold;
-
-        margin-top: 8px;
-    }
-
-
-    .paid-button:hover {
-        background: #14532d;
-    }
-
-
-    /* =========================
-       EMPTY
-    ========================= */
-
-    .empty-box {
-        background: white;
-        padding: 40px;
-        text-align: center;
-        border-radius: 10px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    }
-
-
-    .empty-box h2 {
-        color: #166534;
-        margin-bottom: 10px;
-    }
-
-
-    .empty-box p {
-        color: #666;
-    }
-
-
-    /* =========================
-       MOBILE
-    ========================= */
-
-    @media (max-width: 800px) {
-
-        .penalty-page {
-            padding: 0 10px;
-        }
-
-
-        th,
-        td {
-            padding: 10px;
-            font-size: 14px;
-        }
-
-    }
-
-</style>
-
-<div class="penalty-page">
-
-    <!-- =========================
-         HEADER
-    ========================= -->
-
-    <div class="page-header">
-
-        <h1>
+        <h1 class="fw-bold text-success mb-2">
             Penalty Management
         </h1>
 
-        <p>
+        <p class="text-secondary mb-0">
             View all penalties issued for overdue books.
         </p>
 
     </div>
 
 
-
     {% if penalties %}
 
+        <!-- Penalty Table -->
+        <div class="card border-0 shadow-sm">
 
-        <!-- =========================
-             TABLE
-        ========================= -->
+            <div class="table-responsive">
 
-        <div class="table-box">
+                <table class="table table-hover align-middle mb-0">
 
-            <table>
-
-                <thead>
-
-                    <tr>
-
-                        <th>
-                            Student
-                        </th>
-
-                        <th>
-                            Book
-                        </th>
-
-                        <th>
-                            Overdue Days
-                        </th>
-
-                        <th>
-                            Amount Per Day
-                        </th>
-
-                        <th>
-                            Total Amount
-                        </th>
-
-                        <th>
-                            Status
-                        </th>
-
-                        <th>
-                            Created At
-                        </th>
-
-                    </tr>
-
-                </thead>
-
-
-                <tbody>
-
-
-                    {% for penalty in penalties %}
+                    <thead class="table-success">
 
                         <tr>
 
+                            <th class="px-4 py-3">
+                                Student
+                            </th>
 
-                            <!-- STUDENT -->
+                            <th class="py-3">
+                                Book
+                            </th>
 
-                            <td>
+                            <th class="py-3">
+                                Overdue Days
+                            </th>
 
-                                <span class="student-name">
-                                    {{ penalty.borrow_record.student.username }}
-                                </span>
+                            <th class="py-3">
+                                Amount Per Day
+                            </th>
 
-                            </td>
+                            <th class="py-3">
+                                Total Amount
+                            </th>
 
-                            <!-- BOOK -->
+                            <th class="py-3">
+                                Status
+                            </th>
 
-                            <td>
-
-                                <span class="book-name">
-                                    {{ penalty.borrow_record.book.title }}
-                                </span>
-
-                            </td>
-
-                            <!-- OVERDUE DAYS -->
-
-                            <td>
-
-                                {{ penalty.overdue_days }}
-                                day{{ penalty.overdue_days|pluralize }}
-
-                            </td>
-
-
-
-                            <!-- AMOUNT PER DAY -->
-
-                            <td>
-
-                                ₹{{ penalty.amount_per_day }}
-
-                            </td>
-
-
-
-                            <!-- TOTAL AMOUNT -->
-
-                            <td>
-
-                                <span class="total">
-                                    ₹{{ penalty.total_amount }}
-                                </span>
-
-                            </td>
-
-
-
-                            <!-- STATUS -->
-
-                            <td>
-
-
-                                {% if penalty.paid %}
-
-
-                                    <span class="paid">
-                                        ✓ Paid
-                                    </span>
-
-
-                                {% else %}
-
-
-                                    <span class="unpaid">
-                                        ✕ Unpaid
-                                    </span>
-
-
-                                    <!-- MARK AS PAID -->
-
-                                    <form
-                                        method="POST"
-                                        action="{% url 'mark_penalty_paid' penalty_id=penalty.id %}"
-                                        style="margin-top: 8px;"
-                                    >
-
-                                        {% csrf_token %}
-
-                                        <button
-                                            type="submit"
-                                            class="paid-button"
-                                        >
-                                            Mark as Paid
-                                        </button>
-
-                                    </form>
-
-
-                                {% endif %}
-
-
-                            </td>
-
-
-
-                            <!-- CREATED AT -->
-
-                            <td>
-
-                                {{ penalty.created_at|date:"d M Y, h:i A" }}
-
-                            </td>
-
+                            <th class="py-3">
+                                Created At
+                            </th>
 
                         </tr>
 
-                    {% endfor %}
+                    </thead>
 
 
-                </tbody>
+                    <tbody>
 
-            </table>
+                        {% for penalty in penalties %}
+
+                            <tr>
+
+                                <!-- Student -->
+                                <td class="px-4">
+
+                                    <span class="fw-semibold">
+                                        {{ penalty.borrow_record.student.username }}
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Book -->
+                                <td>
+
+                                    <span class="fw-semibold text-success">
+                                        {{ penalty.borrow_record.book.title }}
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Overdue Days -->
+                                <td>
+
+                                    {{ penalty.overdue_days }}
+                                    day{{ penalty.overdue_days|pluralize }}
+
+                                </td>
+
+
+                                <!-- Amount Per Day -->
+                                <td>
+                                    ₹{{ penalty.amount_per_day }}
+                                </td>
+
+
+                                <!-- Total Amount -->
+                                <td>
+
+                                    <span class="fw-bold">
+                                        ₹{{ penalty.total_amount }}
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Status -->
+                                <td>
+
+                                    {% if penalty.paid %}
+
+                                        <span class="badge bg-success">
+                                            ✓ Paid
+                                        </span>
+
+                                    {% else %}
+
+                                        <div>
+
+                                            <span class="badge bg-danger mb-2">
+                                                ✕ Unpaid
+                                            </span>
+
+                                            <!-- Mark as Paid -->
+                                            <form
+                                                method="POST"
+                                                action="{% url 'mark_penalty_paid' penalty_id=penalty.id %}"
+                                            >
+
+                                                {% csrf_token %}
+
+                                                <button
+                                                    type="submit"
+                                                    class="btn btn-sm btn-success"
+                                                >
+                                                    Mark as Paid
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- Created At -->
+                                <td>
+
+                                    {{ penalty.created_at|date:"d M Y, h:i A" }}
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </div>
 
 
     {% else %}
 
+        <!-- Empty State -->
+        <div class="card border-0 shadow-sm">
 
-        <!-- =========================
-             NO PENALTIES
-        ========================= -->
+            <div class="card-body text-center p-5">
 
-        <div class="empty-box">
+                <div class="fs-1 mb-3">
+                    💰
+                </div>
 
-            <h2>
-                No Penalties
-            </h2>
+                <h2 class="fw-bold text-success mb-2">
+                    No Penalties
+                </h2>
 
-            <p>
-                No penalties have been added yet.
-            </p>
+                <p class="text-secondary mb-0">
+                    No penalties have been added yet.
+                </p>
+
+            </div>
 
         </div>
+
     {% endif %}
+
 </div>
 
 {% endblock %}

@@ -6,382 +6,191 @@
 
 {% block content %}
 
-<style>
+<div class="container py-5">
 
-    .overdue-page {
-        max-width: 1200px;
-        margin: 40px auto;
-        padding: 0 20px;
-    }
+    <!-- Page Header -->
+    <div class="mb-4">
 
-
-    /* =========================
-       HEADER
-    ========================= */
-
-    .page-header {
-        margin-bottom: 25px;
-    }
-
-    .page-header h1 {
-        color: #166534;
-        margin: 0;
-    }
-
-    .page-header p {
-        color: #666;
-        margin-top: 8px;
-    }
-
-
-    /* =========================
-       TABLE
-    ========================= */
-
-    .table-box {
-        background: white;
-        border-radius: 10px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        overflow-x: auto;
-    }
-
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
-    }
-
-
-    th {
-        background: #166534;
-        color: white;
-        padding: 15px;
-        text-align: left;
-    }
-
-
-    td {
-        padding: 15px;
-        border-bottom: 1px solid #eee;
-        color: #555;
-    }
-
-
-    tr:last-child td {
-        border-bottom: none;
-    }
-
-
-    /* =========================
-       BOOK
-    ========================= */
-
-    .book-name {
-        font-weight: bold;
-        color: #166534;
-    }
-
-
-    .student-name {
-        font-weight: bold;
-        color: #333;
-    }
-
-
-    /* =========================
-       OVERDUE DAYS
-    ========================= */
-
-    .overdue-days {
-        color: #dc2626;
-        font-weight: bold;
-    }
-
-
-    /* =========================
-       PENALTY
-    ========================= */
-
-    .penalty-added {
-        color: #166534;
-        font-weight: bold;
-    }
-
-
-    .no-penalty {
-        color: #dc2626;
-        font-weight: bold;
-    }
-
-
-    /* =========================
-       ADD PENALTY BUTTON
-    ========================= */
-
-    .penalty-btn {
-        display: inline-block;
-        background: #166534;
-        color: white;
-        text-decoration: none;
-        padding: 8px 14px;
-        border-radius: 5px;
-        font-weight: bold;
-    }
-
-
-    .penalty-btn:hover {
-        background: #14532d;
-    }
-
-
-    /* =========================
-       EMPTY
-    ========================= */
-
-    .empty-box {
-        background: white;
-        padding: 40px;
-        text-align: center;
-        border-radius: 10px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    }
-
-
-    .empty-box h2 {
-        color: #166534;
-        margin-bottom: 10px;
-    }
-
-
-    .empty-box p {
-        color: #666;
-    }
-
-
-    /* =========================
-       MOBILE
-    ========================= */
-
-    @media (max-width: 800px) {
-
-        .overdue-page {
-            padding: 0 10px;
-        }
-
-        th,
-        td {
-            padding: 10px;
-            font-size: 14px;
-        }
-
-    }
-
-</style>
-
-<div class="overdue-page">
-
-    <!-- =========================
-         HEADER
-    ========================= -->
-
-    <div class="page-header">
-
-        <h1>
+        <h1 class="fw-bold text-success mb-2">
             Overdue Books
         </h1>
 
-        <p>
+        <p class="text-secondary mb-0">
             Books that have passed their due date and are still borrowed.
         </p>
 
     </div>
 
+
     {% if records %}
 
+        <!-- Overdue Books Table -->
+        <div class="card border-0 shadow-sm">
 
-        <!-- =========================
-             TABLE
-        ========================= -->
+            <div class="table-responsive">
 
-        <div class="table-box">
+                <table class="table table-hover align-middle mb-0">
 
-            <table>
-
-                <thead>
-
-                    <tr>
-
-                        <th>
-                            Student
-                        </th>
-
-                        <th>
-                            Book
-                        </th>
-
-                        <th>
-                            Category
-                        </th>
-
-                        <th>
-                            Due Date
-                        </th>
-
-                        <th>
-                            Overdue Days
-                        </th>
-
-                        <th>
-                            Penalty
-                        </th>
-
-                        <th>
-                            Action
-                        </th>
-
-                    </tr>
-
-                </thead>
-
-
-                <tbody>
-
-
-                    {% for record in records %}
+                    <thead class="table-success">
 
                         <tr>
 
+                            <th class="px-4 py-3">
+                                Student
+                            </th>
 
-                            <!-- STUDENT -->
+                            <th class="py-3">
+                                Book
+                            </th>
 
-                            <td>
+                            <th class="py-3">
+                                Category
+                            </th>
 
-                                <span class="student-name">
-                                    {{ record.student.username }}
-                                </span>
+                            <th class="py-3">
+                                Due Date
+                            </th>
 
-                            </td>
+                            <th class="py-3">
+                                Overdue Days
+                            </th>
 
+                            <th class="py-3">
+                                Penalty
+                            </th>
 
-
-                            <!-- BOOK -->
-
-                            <td>
-
-                                <span class="book-name">
-                                    {{ record.book.title }}
-                                </span>
-
-                            </td>
-
-
-
-                            <!-- CATEGORY -->
-
-                            <td>
-
-                                {{ record.book.category.name }}
-
-                            </td>
-
-
-
-                            <!-- DUE DATE -->
-
-                            <td>
-
-                                {{ record.due_date }}
-
-                            </td>
-
-
-
-                            <!-- OVERDUE DAYS -->
-
-                            <td>
-
-                                <span class="overdue-days">
-
-                                    {{ record.overdue_days }} day{{ record.overdue_days|pluralize }}
-
-                                </span>
-
-                            </td>
-
-
-
-                            <!-- PENALTY -->
-
-                            <td>
-
-                                {% if record.penalty %}
-
-                                    <span class="penalty-added">
-                                        Penalty Added
-                                    </span>
-
-                                {% else %}
-
-                                    <span class="no-penalty">
-                                        No Penalty
-                                    </span>
-
-                                {% endif %}
-
-                            </td>
-
-
-
-                            <!-- ACTION -->
-
-                            <td>
-
-                                {% if not record.penalty %}
-
-                                    <a
-                                        href="{% url 'add_penalty' borrow_id=record.id %}"
-                                        class="penalty-btn"
-                                    >
-                                        Add Penalty
-                                    </a>
-
-                                {% else %}
-
-                                    <span>
-                                        —
-                                    </span>
-
-                                {% endif %}
-
-                            </td>
-
+                            <th class="py-3">
+                                Action
+                            </th>
 
                         </tr>
 
-                    {% endfor %}
+                    </thead>
 
 
-                </tbody>
+                    <tbody>
 
-            </table>
+                        {% for record in records %}
+
+                            <tr>
+
+                                <!-- Student -->
+                                <td class="px-4">
+
+                                    <span class="fw-semibold">
+                                        {{ record.student.username }}
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Book -->
+                                <td>
+
+                                    <span class="fw-semibold text-success">
+                                        {{ record.book.title }}
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Category -->
+                                <td>
+                                    {{ record.book.category.name }}
+                                </td>
+
+
+                                <!-- Due Date -->
+                                <td>
+                                    {{ record.due_date }}
+                                </td>
+
+
+                                <!-- Overdue Days -->
+                                <td>
+
+                                    <span class="badge bg-danger">
+                                        {{ record.overdue_days }}
+                                        day{{ record.overdue_days|pluralize }}
+                                    </span>
+
+                                </td>
+
+
+                                <!-- Penalty -->
+                                <td>
+
+                                    {% if record.penalty %}
+
+                                        <span class="badge bg-success">
+                                            Penalty Added
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-danger">
+                                            No Penalty
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- Action -->
+                                <td>
+
+                                    {% if not record.penalty %}
+
+                                        <a
+                                            href="{% url 'add_penalty' borrow_id=record.id %}"
+                                            class="btn btn-sm btn-success"
+                                        >
+                                            Add Penalty
+                                        </a>
+
+                                    {% else %}
+
+                                        <span class="text-muted">
+                                            —
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </div>
 
     {% else %}
 
-        <!-- =========================
-             NO OVERDUE BOOKS
-        ========================= -->
+        <!-- Empty State -->
+        <div class="card border-0 shadow-sm">
 
-        <div class="empty-box">
+            <div class="card-body text-center p-5">
 
-            <h2>
-                No Overdue Books
-            </h2>
+                <div class="fs-1 mb-3">
+                    ✅
+                </div>
 
-            <p>
-                There are currently no overdue books.
-            </p>
+                <h2 class="fw-bold text-success mb-2">
+                    No Overdue Books
+                </h2>
+
+                <p class="text-secondary mb-0">
+                    There are currently no overdue books.
+                </p>
+
+            </div>
 
         </div>
 

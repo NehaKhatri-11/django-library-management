@@ -6,6 +6,7 @@ from .models import CustomUser, UserProfile
 from books.models import Book, BorrowRecord, Penalty
 from .forms import SignupForm
 from django.urls import reverse_lazy
+from .forms import CustomPasswordChangeForm
 
 # SIGNUP
 def signup_view(request):
@@ -155,6 +156,7 @@ class PasswordResetCompleteView(auth_view.PasswordResetCompleteView):
 
 class PasswordChangeView(auth_view.PasswordChangeView):
     template_name = 'accounts/password_change.html'
+    form_class = CustomPasswordChangeForm
     success_url = reverse_lazy('password_change_done')
 
 class PasswordChangeDoneView(auth_view.PasswordChangeDoneView):
