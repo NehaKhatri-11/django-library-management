@@ -1,33 +1,41 @@
-{% extends 'books/base.html' %}
 
+{% extends 'books/base.html' %}
 
 {% block title %}
     Book List
 {% endblock %}
 
-
 {% block content %}
+
+<style>
+    /* Book title normal appearance */
+    .book-title-link {
+        color: #198754;
+        text-decoration: none;
+        cursor: pointer;
+        transition: color 0.2s ease;
+    }
+
+    /* Book title hover appearance */
+    .book-title-link:hover {
+        color: #146c43;
+        text-decoration: underline;
+    }
+</style>
 
 <div class="container-fluid px-4 py-4">
 
-
-    <!-- =========================
-         HEADER
-    ========================= -->
-
+    <!-- HEADER -->
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
 
         <h1 class="text-success fw-bold mb-0">
             Book List
         </h1>
 
-
         {% if request.user.is_authenticated and request.user.userprofile.role == 'librarian' %}
 
-            <a
-                href="{% url 'book_add' %}"
-                class="btn btn-success fw-semibold"
-            >
+            <a href="{% url 'book_add' %}"
+               class="btn btn-success fw-semibold">
                 + Add Book
             </a>
 
@@ -35,21 +43,14 @@
 
     </div>
 
-
-
-    <!-- =========================
-         SEARCH AND FILTER
-    ========================= -->
-
+    <!-- SEARCH AND FILTER -->
     <div class="card shadow-sm border-0 mb-4">
 
         <div class="card-body">
 
             <form method="GET" class="row g-3 align-items-end">
 
-
                 <!-- Search -->
-
                 <div class="col-12 col-md-4">
 
                     <label class="form-label fw-semibold">
@@ -66,25 +67,18 @@
 
                 </div>
 
-
-
                 <!-- Category -->
-
                 <div class="col-12 col-md-3">
 
                     <label class="form-label fw-semibold">
                         Category
                     </label>
 
-                    <select
-                        name="category"
-                        class="form-select"
-                    >
+                    <select name="category" class="form-select">
 
                         <option value="">
                             All Categories
                         </option>
-
 
                         {% for category in categories %}
 
@@ -103,29 +97,18 @@
 
                 </div>
 
-
-
                 <!-- Availability -->
-
                 <div class="col-12 col-md-3">
 
                     <label class="form-label fw-semibold">
                         Availability
                     </label>
 
-                    <select
-                        name="available"
-                        class="form-select"
-                    >
-
-                        <!-- All -->
+                    <select name="available" class="form-select">
 
                         <option value="">
                             All Books
                         </option>
-
-
-                        <!-- Available -->
 
                         <option
                             value="true"
@@ -136,9 +119,6 @@
                             Available Only
                         </option>
 
-
-                        <!-- Borrowed -->
-
                         <option
                             value="borrowed"
                             {% if request.GET.available == 'borrowed' %}
@@ -147,9 +127,6 @@
                         >
                             Borrowed
                         </option>
-
-
-                        <!-- Overdue -->
 
                         <option
                             value="overdue"
@@ -164,10 +141,7 @@
 
                 </div>
 
-
-
                 <!-- Buttons -->
-
                 <div class="col-12 col-md-2 d-flex gap-2">
 
                     <button
@@ -176,7 +150,6 @@
                     >
                         Search
                     </button>
-
 
                     <a
                         href="{% url 'book_list' %}"
@@ -193,17 +166,10 @@
 
     </div>
 
-
-
-    <!-- =========================
-         STATISTICS
-    ========================= -->
-
+    <!-- STATISTICS -->
     <div class="row g-4 mb-4">
 
-
         <!-- Total Books -->
-
         <div class="col-12 col-md-4">
 
             <div class="card shadow-sm border-0 text-center h-100">
@@ -224,10 +190,7 @@
 
         </div>
 
-
-
         <!-- Available -->
-
         <div class="col-12 col-md-4">
 
             <div class="card shadow-sm border-0 text-center h-100">
@@ -248,10 +211,7 @@
 
         </div>
 
-
-
         <!-- Borrowed -->
-
         <div class="col-12 col-md-4">
 
             <div class="card shadow-sm border-0 text-center h-100">
@@ -274,16 +234,10 @@
 
     </div>
 
-
-
-    <!-- =========================
-         BOOKS
-    ========================= -->
-
+    <!-- BOOKS -->
     {% if books %}
 
         <div class="row g-4">
-
 
             {% for book in books %}
 
@@ -293,30 +247,24 @@
 
                         <div class="card-body">
 
-
                             <!-- CLICKABLE BOOK TITLE -->
+                            <h4 class="fw-bold mb-3">
 
-                            <a
-                                href="{% url 'book_detail' id=book.id %}"
-                                class="text-success text-decoration-none"
-                            >
-
-                                <h4 class="fw-bold mb-3">
+                                <a
+                                    href="{% url 'book_detail' id=book.id %}"
+                                    class="book-title-link"
+                                >
                                     {{ book.title }}
-                                </h4>
+                                </a>
 
-                            </a>
-
-
+                            </h4>
 
                             <!-- AUTHOR -->
-
                             <p class="mb-2">
 
                                 <strong>
                                     Author:
                                 </strong>
-
 
                                 {% for author in book.author.all %}
 
@@ -334,10 +282,7 @@
 
                             </p>
 
-
-
                             <!-- CATEGORY -->
-
                             <p class="mb-2">
 
                                 <strong>
@@ -348,10 +293,7 @@
 
                             </p>
 
-
-
                             <!-- ISBN -->
-
                             <p class="mb-2">
 
                                 <strong>
@@ -362,10 +304,7 @@
 
                             </p>
 
-
-
                             <!-- PRICE -->
-
                             <p class="mb-3">
 
                                 <strong>
@@ -376,16 +315,12 @@
 
                             </p>
 
-
-
                             <!-- STATUS -->
-
                             <p class="mb-0">
 
                                 <strong>
                                     Status:
                                 </strong>
-
 
                                 {% if book.is_available %}
 
@@ -403,7 +338,6 @@
 
                             </p>
 
-
                         </div>
 
                     </div>
@@ -412,17 +346,11 @@
 
             {% endfor %}
 
-
         </div>
-
 
     {% else %}
 
-
-        <!-- =========================
-             NO BOOKS
-        ========================= -->
-
+        <!-- NO BOOKS -->
         <div class="card shadow-sm border-0 text-center">
 
             <div class="card-body py-5">
@@ -439,9 +367,7 @@
 
         </div>
 
-
     {% endif %}
-
 
 </div>
 

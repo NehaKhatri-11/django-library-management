@@ -1,3 +1,5 @@
+{% load socialaccount %}
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -13,6 +15,22 @@
     >
 
     <title>Login</title>
+
+    <style>
+        .google-btn {
+            background-color: white;
+            color: #333;
+            border: 1px solid #ced4da;
+            font-weight: 600;
+            padding: 10px;
+            transition: 0.2s;
+        }
+
+        .google-btn:hover {
+            background-color: #f8f9fa;
+            border-color: #adb5bd;
+        }
+    </style>
 
 </head>
 
@@ -33,11 +51,10 @@
                         Login to Your Account
                     </h2>
 
-
+                    <!-- Normal Login Form -->
                     <form method="POST">
 
                         {% csrf_token %}
-
 
                         <!-- Username -->
                         <div class="mb-3">
@@ -60,7 +77,6 @@
 
                         </div>
 
-
                         <!-- Password -->
                         <div class="mb-3">
 
@@ -82,7 +98,6 @@
 
                         </div>
 
-
                         <!-- Django Messages -->
                         {% if messages %}
 
@@ -90,15 +105,13 @@
 
                                 {% if message.tags == 'success' %}
 
-                                    <div class="alert alert-success"
-                                         role="alert">
+                                    <div class="alert alert-success" role="alert">
                                         {{ message }}
                                     </div>
 
                                 {% else %}
 
-                                    <div class="alert alert-danger"
-                                         role="alert">
+                                    <div class="alert alert-danger" role="alert">
                                         {{ message }}
                                     </div>
 
@@ -108,7 +121,6 @@
 
                         {% endif %}
 
-
                         <!-- Login Button -->
                         <button
                             type="submit"
@@ -117,42 +129,74 @@
                             Login
                         </button>
 
+                    </form>
 
-                        <!-- Forgot Password -->
-                        <div class="text-center mt-3">
+                    <!-- OR Divider -->
+                    <div class="d-flex align-items-center my-4">
 
-                            <span class="text-secondary">
-                                Forgot your password?
-                            </span>
+                        <hr class="flex-grow-1">
 
-                            <a
-                                href="{% url 'password_reset' %}"
-                                class="text-success text-decoration-none fw-semibold"
+                        <span class="px-3 text-secondary">
+                            OR
+                        </span>
+
+                        <hr class="flex-grow-1">
+
+                    </div>
+
+                    <!-- Google Login -->
+                    <form method="POST" action="{% provider_login_url 'google' %}">
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="btn google-btn w-100"
+                        >
+                            <img
+                                src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                                alt="Google"
+                                width="20"
+                                class="me-2"
                             >
-                                Forgot
-                            </a>
 
-                        </div>
+                            Continue with Google
 
-
-                        <!-- Signup -->
-                        <div class="text-center mt-3">
-
-                            <span class="text-secondary">
-                                Don't have an account?
-                            </span>
-
-                            <a
-                                href="{% url 'signup' %}"
-                                class="text-success text-decoration-none fw-semibold"
-                            >
-                                Sign Up
-                            </a>
-
-                        </div>
-
+                        </button>
 
                     </form>
+
+                    <!-- Forgot Password -->
+                    <div class="text-center mt-3">
+
+                        <span class="text-secondary">
+                            Forgot your password?
+                        </span>
+
+                        <a
+                            href="{% url 'password_reset' %}"
+                            class="text-success text-decoration-none fw-semibold"
+                        >
+                            Forgot
+                        </a>
+
+                    </div>
+
+                    <!-- Signup -->
+                    <div class="text-center mt-3">
+
+                        <span class="text-secondary">
+                            Don't have an account?
+                        </span>
+
+                        <a
+                            href="{% url 'signup' %}"
+                            class="text-success text-decoration-none fw-semibold"
+                        >
+                            Sign Up
+                        </a>
+
+                    </div>
 
                 </div>
 
@@ -167,3 +211,4 @@
 </body>
 
 </html>
+```

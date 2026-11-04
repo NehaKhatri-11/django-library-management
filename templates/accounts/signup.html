@@ -1,10 +1,11 @@
+
+{% load socialaccount %}
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link
@@ -13,7 +14,6 @@
     >
 
     <title>Create Account</title>
-
 </head>
 
 <body class="bg-light">
@@ -33,11 +33,10 @@
                         Create Account
                     </h2>
 
-
+                    <!-- Normal Signup Form -->
                     <form method="POST">
 
                         {% csrf_token %}
-
 
                         <!-- First Name & Last Name -->
                         <div class="row g-3 mb-3">
@@ -64,7 +63,6 @@
 
                             </div>
 
-
                             <div class="col-12 col-md-6">
 
                                 <label class="form-label fw-semibold">
@@ -88,7 +86,6 @@
                             </div>
 
                         </div>
-
 
                         <!-- Username & Email -->
                         <div class="row g-3 mb-3">
@@ -115,7 +112,6 @@
 
                             </div>
 
-
                             <div class="col-12 col-md-6">
 
                                 <label class="form-label fw-semibold">
@@ -139,7 +135,6 @@
                             </div>
 
                         </div>
-
 
                         <!-- Password & Confirm Password -->
                         <div class="row g-3 mb-3">
@@ -165,7 +160,6 @@
 
                             </div>
 
-
                             <div class="col-12 col-md-6">
 
                                 <label class="form-label fw-semibold">
@@ -189,7 +183,6 @@
 
                         </div>
 
-
                         <!-- Password mismatch -->
                         {% for error in form.non_field_errors %}
 
@@ -198,7 +191,6 @@
                             </div>
 
                         {% endfor %}
-
 
                         <!-- Role & Phone -->
                         <div class="row g-3 mb-3">
@@ -247,7 +239,6 @@
 
                             </div>
 
-
                             <div class="col-12 col-md-6">
 
                                 <label class="form-label fw-semibold">
@@ -272,7 +263,6 @@
 
                         </div>
 
-
                         <!-- Date of Birth -->
                         <div class="mb-3">
 
@@ -296,7 +286,6 @@
 
                         </div>
 
-
                         <!-- Address -->
                         <div class="mb-3">
 
@@ -319,7 +308,6 @@
 
                         </div>
 
-
                         <!-- Django Messages -->
                         {% if messages %}
 
@@ -333,7 +321,6 @@
 
                         {% endif %}
 
-
                         <!-- Sign Up Button -->
                         <button
                             type="submit"
@@ -344,6 +331,41 @@
 
                     </form>
 
+                    <!-- OR Divider -->
+                    <div class="d-flex align-items-center my-4">
+
+                        <hr class="flex-grow-1">
+
+                        <span class="px-3 text-secondary">
+                            OR
+                        </span>
+
+                        <hr class="flex-grow-1">
+
+                    </div>
+
+                    <!-- Continue with Google -->
+                    <form method="POST" action="{% provider_login_url 'google' %}">
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="btn btn-outline-dark w-100 py-2 d-flex align-items-center justify-content-center"
+                        >
+
+                            <img
+                                src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                                alt="Google"
+                                width="20"
+                                class="me-2"
+                            >
+
+                            Continue with Google
+
+                        </button>
+
+                    </form>
 
                     <!-- Login -->
                     <div class="text-center mt-4">
@@ -372,5 +394,4 @@
 </div>
 
 </body>
-
 </html>

@@ -7,6 +7,9 @@ from books.models import Book, BorrowRecord, Penalty
 from .forms import SignupForm
 from django.urls import reverse_lazy
 from .forms import CustomPasswordChangeForm
+from django.contrib.auth.decorators import login_required
+from django.http import HttpResponse
+from django.views.decorators.http import require_POST
 
 # SIGNUP
 def signup_view(request):
@@ -124,13 +127,35 @@ def student_dashboard(request):
 
 # LIBRARIAN DASHBOARD
 def librarian_dashboard(request):
+
     if not request.user.is_authenticated:
         return redirect('login')
-    
+
     profile = request.user.userprofile
+
+    # Check whether the user is a Librarian
+    if profile.role != 'librarian':
+        return redirect('student_dashboard')
+
+    # Check Librarian approval
+    if not profile.is_approved:
+        messages.info(
+            request,
+            'Your Librarian account is awaiting admin approval.'
+        )
+        return render(request, 'accounts/librarian_pending.html')
+
     total_books = Book.objects.count()
 
-    return render(request,'books/librarian_dashboard.html',{'profile': profile,'total_books': total_books})
+    return render(
+        request,
+        'books/librarian_dashboard.html',
+        {
+            'profile': profile,
+            'total_books': total_books
+        }
+    )
+
 
 # LOGOUT
 def custom_logout(request):
@@ -161,3 +186,95 @@ class PasswordChangeView(auth_view.PasswordChangeView):
 
 class PasswordChangeDoneView(auth_view.PasswordChangeDoneView):
     template_name = 'accounts/password_change_done.html'    
+
+# Google Login Redirecting
+@login_required
+def google_login_redirect(request):
+
+    # Check whether the user already has a profile
+    profile = UserProfile.objects.filter(user=request.user).first()
+
+    # New Google user: ask them to select a role
+    if profile is None:
+        return redirect('google_role_selection')
+
+    # Existing Student
+    if profile.role == 'student':
+        return redirect('student_dashboard')
+
+    # Existing Librarian
+    if profile.role == 'librarian':
+
+        if profile.is_approved:
+            return redirect('librarian_dashboard')
+
+        messages.info(
+            request,
+            'Your Librarian account is awaiting admin approval.'
+        )
+
+        return render(request, 'accounts/librarian_pending.html')
+
+    return redirect('login')
+
+# GOOGLE ROLE SELECTION
+@login_required
+def google_role_selection(request):
+
+    # If profile already exists, don't ask for role again
+    if UserProfile.objects.filter(user=request.user).exists():
+        return redirect('google_login_redirect')
+
+    return render(request, 'accounts/google_role_selection.html')
+
+
+# GOOGLE ROLE SUBMIT
+@login_required
+@require_POST
+def google_role_submit(request):
+
+    # Prevent creating duplicate profiles
+    if UserProfile.objects.filter(user=request.user).exists():
+        return redirect('google_login_redirect')
+
+    role = request.POST.get('role')
+
+    if role not in ['student', 'librarian']:
+        messages.error(request, 'Please select a valid role.')
+        return redirect('google_role_selection')
+
+    # Create Student profile
+    if role == 'student':
+
+        UserProfile.objects.create(
+            user=request.user,
+            role='student',
+            phone='',
+            address='',
+            is_approved=True
+        )
+
+        messages.success(
+            request,
+            'Student account created successfully!'
+        )
+
+        return redirect('student_dashboard')
+
+    # Create Librarian profile
+    if role == 'librarian':
+
+        UserProfile.objects.create(
+            user=request.user,
+            role='librarian',
+            phone='',
+            address='',
+            is_approved=False
+        )
+
+        messages.info(
+            request,
+            'Your Librarian account is awaiting admin approval.'
+        )
+
+        return render(request, 'accounts/librarian_pending.html')
