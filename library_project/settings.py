@@ -155,3 +155,5 @@ SOCIALACCOUNT_PROVIDERS = {
         },
     }
 }
+
+SOCIALACCOUNT_ADAPTER = 'accounts.adapters.NoDuplicateEmailSocialAccountAdapter'
