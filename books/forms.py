@@ -129,4 +129,3 @@ class PenaltyForm(forms.Form):
         required=True,
         label='Penalty per Day'
     )
-

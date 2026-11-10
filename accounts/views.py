@@ -49,6 +49,11 @@ def signup_view(request):
             messages.error(request, 'Email must end with @gmail.com.')
             return render(request, 'accounts/signup.html')
 
+        # ROLE VALIDATION
+        if role not in ['student', 'librarian']:
+            messages.error(request, 'Please select a valid role.')
+            return render(request, 'accounts/signup.html')
+
         # PHONE VALIDATION
         if not phone.isdigit():
             messages.error(request, 'Phone number must contain only digits.')
@@ -77,21 +82,46 @@ def signup_view(request):
         user.set_password(password)
         user.save()
 
-        # CREATE PROFILE
-        UserProfile.objects.create(
-            user=user,
-            role=role,
-            phone=phone,
-            date_of_birth=date_of_birth,
-            address=address
-        )
+        # CREATE STUDENT PROFILE
+        if role == 'student':
 
-        messages.success(
-            request,
-            'Registration successful. Please login.'
-        )
+            UserProfile.objects.create(
+                user=user,
+                role='student',
+                phone=phone,
+                date_of_birth=date_of_birth,
+                address=address,
+                is_approved=True
+            )
 
-        return redirect('login')
+            messages.success(
+                request,
+                'Registration successful. Please login.'
+            )
+
+            return redirect('login')
+
+        # CREATE LIBRARIAN PROFILE
+        elif role == 'librarian':
+
+            UserProfile.objects.create(
+                user=user,
+                role='librarian',
+                phone=phone,
+                date_of_birth=date_of_birth,
+                address=address,
+                is_approved=False
+            )
+
+            messages.info(
+                request,
+                'Your Librarian account is awaiting admin approval.'
+            )
+
+            return render(
+                request,
+                'accounts/librarian_pending.html'
+            )
 
     return render(request, 'accounts/signup.html')
 
@@ -338,3 +368,15 @@ def google_role_submit(request):
             request,
             'accounts/librarian_pending.html'
         )
+
+# GOOGLE AUTHENTICATION START
+@require_POST
+def google_auth_start(request, action):
+
+    if action not in ['login', 'signup']:
+        return redirect('login')
+
+    # Remember whether Google authentication started from Login or Signup
+    request.session['google_auth_intent'] = action
+
+    return redirect('google_login')

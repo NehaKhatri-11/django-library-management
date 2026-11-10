@@ -145,7 +145,7 @@
                     </div>
 
                     <!-- Google Login -->
-                    <form method="POST" action="{% provider_login_url 'google' %}">
+                    <form method="POST" action="{% url 'google_auth_start' 'login' %}">
 
                         {% csrf_token %}
 
@@ -211,4 +211,3 @@
 </body>
 
 </html>
-```

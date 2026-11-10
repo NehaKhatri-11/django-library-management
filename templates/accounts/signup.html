@@ -345,7 +345,7 @@
                     </div>
 
                     <!-- Continue with Google -->
-                    <form method="POST" action="{% provider_login_url 'google' %}">
+                    <form method="POST" action="{% url 'google_auth_start' 'signup' %}">
 
                         {% csrf_token %}
 

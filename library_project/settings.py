@@ -153,7 +153,12 @@ SOCIALACCOUNT_PROVIDERS = {
         'AUTH_PARAMS': {
             'access_type': 'online',
         },
+        'EMAIL_AUTHENTICATION': True,
     }
 }
 
 SOCIALACCOUNT_ADAPTER = 'accounts.adapters.NoDuplicateEmailSocialAccountAdapter'
+
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
+
+SOCIALACCOUNT_LOGIN_ON_GET = True
