@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 import os
 from pathlib import Path
+import dj_database_url
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -55,6 +56,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -83,16 +85,35 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'library_project.wsgi.application'
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'library_db',#BASE_DIR / 'db.sqlite3',
-        'USER': 'root',
-        'PASSWORD': 'Nehakhatri11',
-        'HOST': 'localhost',  
-        'PORT': '3306',  
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.mysql',
+#         'NAME': 'library_db',#BASE_DIR / 'db.sqlite3',
+#         'USER': 'root',
+#         'PASSWORD': 'Nehakhatri11',
+#         'HOST': 'localhost',  
+#         'PORT': '3306',  
+#     }
+# }
+
+if os.environ.get("DATABASE_URL"):
+    DATABASES = {
+        "default": dj_database_url.config(
+            conn_max_age=600,
+            ssl_require=True
+        )
     }
-}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": "library_db",
+            "USER": "root",
+            "PASSWORD": "YOUR_LOCAL_MYSQL_PASSWORD",
+            "HOST": "localhost",
+            "PORT": "3306",
+        }
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {
