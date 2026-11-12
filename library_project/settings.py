@@ -56,7 +56,8 @@ INSTALLED_APPS = [
 ]
 
 # Django Sites Framework
-SITE_ID = 2
+# SITE_ID = 2
+SITE_ID = int(os.environ.get("SITE_ID", "2"))
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
@@ -115,7 +116,7 @@ else:
             "ENGINE": "django.db.backends.mysql",
             "NAME": "library_db",
             "USER": "root",
-            "PASSWORD": "YOUR_LOCAL_MYSQL_PASSWORD",
+            "PASSWORD": "Nehakhatri11",
             "HOST": "localhost",
             "PORT": "3306",
         }
@@ -201,6 +202,10 @@ SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
 
 SOCIALACCOUNT_LOGIN_ON_GET = True
 
+# CSRF_TRUSTED_ORIGINS = os.environ.get(
+#     "CSRF_TRUSTED_ORIGINS",
+#     ""
+# ).split(",")
 
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
