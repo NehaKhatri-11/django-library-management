@@ -26,8 +26,8 @@ SECRET_KEY = 'django-insecure-8o0=(m0^r&gw&^yu09bm^4bn(ir+ti2fxz#pt0m#kqsw6y9z6n
 # SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-# DEBUG = os.environ.get("DEBUG", "False") == "True"
+# DEBUG = True
+DEBUG = os.environ.get("DEBUG", "True") == "True"
 
 ALLOWED_HOSTS = ['*']
 # ALLOWED_HOSTS = os.environ.get(
